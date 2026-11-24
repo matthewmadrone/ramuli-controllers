@@ -1,0 +1,4304 @@
+{
+  "format": "ramuli-reference",
+  "schemaVersion": 1,
+  "limits": {
+    "steps": 16,
+    "controls": 512,
+    "banks": 16,
+    "slots": 16,
+    "modifiers": 16,
+    "instances": 16,
+    "matrixWindowCols": 8,
+    "matrixWindowRows": 5
+  },
+  "actions": [
+    "bank_next",
+    "bank_prev",
+    "bank_select",
+    "step_select",
+    "step_next",
+    "step_prev",
+    "play",
+    "stop",
+    "play_toggle",
+    "step_play",
+    "step_clear",
+    "focus_instance",
+    "slot_select",
+    "view_toggle",
+    "view_select",
+    "swap_lanes",
+    "snapshot",
+    "reset",
+    "step_record",
+    "focus_next",
+    "focus_prev",
+    "step_swap",
+    "step_copy",
+    "matrix_cell",
+    "matrix_scroll"
+  ],
+  "views": [
+    "routes",
+    "entropy",
+    "matrix"
+  ],
+  "directions": [
+    "up",
+    "down",
+    "left",
+    "right"
+  ],
+  "stepParams": [
+    "note",
+    "velocity",
+    "length",
+    "ratchet",
+    "chord",
+    "route",
+    "mode",
+    "submode",
+    "entropy",
+    "gate",
+    "cc1",
+    "cc2",
+    "cc3",
+    "cc4",
+    "cc5",
+    "cc6",
+    "cc7",
+    "cc8",
+    "skip",
+    "lane"
+  ],
+  "parameters": [
+    {
+      "id": "bpm",
+      "name": "BPM",
+      "type": "float",
+      "interval": 0.100000001490116,
+      "min": 20.0,
+      "max": 300.0,
+      "default": 120.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s1_note",
+      "name": "Step 1 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s1_velocity",
+      "name": "Step 1 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s1_length",
+      "name": "Step 1 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s2_note",
+      "name": "Step 2 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s2_velocity",
+      "name": "Step 2 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s2_length",
+      "name": "Step 2 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s3_note",
+      "name": "Step 3 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s3_velocity",
+      "name": "Step 3 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s3_length",
+      "name": "Step 3 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s4_note",
+      "name": "Step 4 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s4_velocity",
+      "name": "Step 4 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s4_length",
+      "name": "Step 4 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s5_note",
+      "name": "Step 5 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s5_velocity",
+      "name": "Step 5 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s5_length",
+      "name": "Step 5 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s6_note",
+      "name": "Step 6 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s6_velocity",
+      "name": "Step 6 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s6_length",
+      "name": "Step 6 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s7_note",
+      "name": "Step 7 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s7_velocity",
+      "name": "Step 7 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s7_length",
+      "name": "Step 7 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s8_note",
+      "name": "Step 8 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s8_velocity",
+      "name": "Step 8 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 1
+    },
+    {
+      "id": "s8_length",
+      "name": "Step 8 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 1
+    },
+    {
+      "id": "direction",
+      "name": "Direction",
+      "type": "choice",
+      "choices": [
+        "Forward",
+        "Reverse",
+        "Alternate",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 3.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s1_skip",
+      "name": "Step 1 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s2_skip",
+      "name": "Step 2 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s3_skip",
+      "name": "Step 3 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s4_skip",
+      "name": "Step 4 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s5_skip",
+      "name": "Step 5 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s6_skip",
+      "name": "Step 6 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s7_skip",
+      "name": "Step 7 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "s8_skip",
+      "name": "Step 8 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 2
+    },
+    {
+      "id": "swing",
+      "name": "Swing",
+      "type": "int",
+      "min": 50.0,
+      "max": 75.0,
+      "default": 50.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s1_ratchet",
+      "name": "Step 1 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s2_ratchet",
+      "name": "Step 2 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s3_ratchet",
+      "name": "Step 3 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s4_ratchet",
+      "name": "Step 4 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s5_ratchet",
+      "name": "Step 5 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s6_ratchet",
+      "name": "Step 6 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s7_ratchet",
+      "name": "Step 7 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "s8_ratchet",
+      "name": "Step 8 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 3
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Major",
+        "Natural Minor",
+        "Dorian",
+        "Phrygian",
+        "Lydian",
+        "Mixolydian",
+        "Locrian",
+        "Harmonic Minor",
+        "Melodic Minor",
+        "Major Pentatonic",
+        "Minor Pentatonic",
+        "Blues",
+        "Whole Tone"
+      ],
+      "min": 0.0,
+      "max": 13.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "scale_root",
+      "name": "Scale Root",
+      "type": "choice",
+      "choices": [
+        "C",
+        "C#",
+        "D",
+        "D#",
+        "E",
+        "F",
+        "F#",
+        "G",
+        "G#",
+        "A",
+        "A#",
+        "B"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s1_chord",
+      "name": "Step 1 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s2_chord",
+      "name": "Step 2 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s3_chord",
+      "name": "Step 3 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s4_chord",
+      "name": "Step 4 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s5_chord",
+      "name": "Step 5 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s6_chord",
+      "name": "Step 6 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s7_chord",
+      "name": "Step 7 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "s8_chord",
+      "name": "Step 8 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 4
+    },
+    {
+      "id": "xfade_on",
+      "name": "Crossfader On",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "xfade",
+      "name": "Crossfader",
+      "type": "float",
+      "interval": 0.009999999776483,
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "versionHint": 5
+    },
+    {
+      "id": "s1_lane",
+      "name": "Step 1 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "s2_lane",
+      "name": "Step 2 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "s3_lane",
+      "name": "Step 3 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "s4_lane",
+      "name": "Step 4 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "s5_lane",
+      "name": "Step 5 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "s6_lane",
+      "name": "Step 6 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "s7_lane",
+      "name": "Step 7 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "s8_lane",
+      "name": "Step 8 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 5
+    },
+    {
+      "id": "sync",
+      "name": "Sync",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "versionHint": 6
+    },
+    {
+      "id": "play_mode",
+      "name": "Play Mode",
+      "type": "choice",
+      "choices": [
+        "Clock",
+        "Trigger"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 6
+    },
+    {
+      "id": "transpose",
+      "name": "Transpose",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 6
+    },
+    {
+      "id": "s1_route",
+      "name": "Step 1 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s2_route",
+      "name": "Step 2 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s3_route",
+      "name": "Step 3 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s4_route",
+      "name": "Step 4 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s5_route",
+      "name": "Step 5 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s6_route",
+      "name": "Step 6 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s7_route",
+      "name": "Step 7 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s8_route",
+      "name": "Step 8 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s1_mode",
+      "name": "Step 1 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s2_mode",
+      "name": "Step 2 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s3_mode",
+      "name": "Step 3 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s4_mode",
+      "name": "Step 4 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s5_mode",
+      "name": "Step 5 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s6_mode",
+      "name": "Step 6 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s7_mode",
+      "name": "Step 7 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s8_mode",
+      "name": "Step 8 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s1_submode",
+      "name": "Step 1 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s2_submode",
+      "name": "Step 2 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s3_submode",
+      "name": "Step 3 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s4_submode",
+      "name": "Step 4 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s5_submode",
+      "name": "Step 5 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s6_submode",
+      "name": "Step 6 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s7_submode",
+      "name": "Step 7 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "s8_submode",
+      "name": "Step 8 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 7
+    },
+    {
+      "id": "record",
+      "name": "Record",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "On",
+        "On (legacy)"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 8
+    },
+    {
+      "id": "s1_entropy",
+      "name": "Step 1 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "s2_entropy",
+      "name": "Step 2 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "s3_entropy",
+      "name": "Step 3 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "s4_entropy",
+      "name": "Step 4 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "s5_entropy",
+      "name": "Step 5 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "s6_entropy",
+      "name": "Step 6 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "s7_entropy",
+      "name": "Step 7 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "s8_entropy",
+      "name": "Step 8 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "entropy_note",
+      "name": "Entropy Note",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "versionHint": 9
+    },
+    {
+      "id": "entropy_velocity",
+      "name": "Entropy Velocity",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "versionHint": 9
+    },
+    {
+      "id": "entropy_length",
+      "name": "Entropy Length",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "versionHint": 9
+    },
+    {
+      "id": "entropy_ratchet",
+      "name": "Entropy Ratchet",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "versionHint": 9
+    },
+    {
+      "id": "entropy_chord",
+      "name": "Entropy Chord",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "versionHint": 9
+    },
+    {
+      "id": "entropy_mode",
+      "name": "Entropy Mode",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "entropy_route",
+      "name": "Entropy Route",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 9
+    },
+    {
+      "id": "pattern_length",
+      "name": "Pattern Length",
+      "type": "int",
+      "min": 1.0,
+      "max": 16.0,
+      "default": 16.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_note",
+      "name": "Step 9 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_velocity",
+      "name": "Step 9 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_length",
+      "name": "Step 9 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_skip",
+      "name": "Step 9 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_ratchet",
+      "name": "Step 9 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_chord",
+      "name": "Step 9 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_lane",
+      "name": "Step 9 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_route",
+      "name": "Step 9 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_mode",
+      "name": "Step 9 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_submode",
+      "name": "Step 9 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s9_entropy",
+      "name": "Step 9 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_note",
+      "name": "Step 10 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_velocity",
+      "name": "Step 10 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_length",
+      "name": "Step 10 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_skip",
+      "name": "Step 10 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_ratchet",
+      "name": "Step 10 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_chord",
+      "name": "Step 10 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_lane",
+      "name": "Step 10 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_route",
+      "name": "Step 10 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_mode",
+      "name": "Step 10 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_submode",
+      "name": "Step 10 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s10_entropy",
+      "name": "Step 10 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_note",
+      "name": "Step 11 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_velocity",
+      "name": "Step 11 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_length",
+      "name": "Step 11 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_skip",
+      "name": "Step 11 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_ratchet",
+      "name": "Step 11 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_chord",
+      "name": "Step 11 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_lane",
+      "name": "Step 11 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_route",
+      "name": "Step 11 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_mode",
+      "name": "Step 11 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_submode",
+      "name": "Step 11 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s11_entropy",
+      "name": "Step 11 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_note",
+      "name": "Step 12 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_velocity",
+      "name": "Step 12 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_length",
+      "name": "Step 12 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_skip",
+      "name": "Step 12 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_ratchet",
+      "name": "Step 12 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_chord",
+      "name": "Step 12 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_lane",
+      "name": "Step 12 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_route",
+      "name": "Step 12 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_mode",
+      "name": "Step 12 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_submode",
+      "name": "Step 12 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s12_entropy",
+      "name": "Step 12 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_note",
+      "name": "Step 13 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_velocity",
+      "name": "Step 13 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_length",
+      "name": "Step 13 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_skip",
+      "name": "Step 13 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_ratchet",
+      "name": "Step 13 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_chord",
+      "name": "Step 13 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_lane",
+      "name": "Step 13 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_route",
+      "name": "Step 13 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_mode",
+      "name": "Step 13 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_submode",
+      "name": "Step 13 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s13_entropy",
+      "name": "Step 13 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_note",
+      "name": "Step 14 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_velocity",
+      "name": "Step 14 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_length",
+      "name": "Step 14 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_skip",
+      "name": "Step 14 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_ratchet",
+      "name": "Step 14 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_chord",
+      "name": "Step 14 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_lane",
+      "name": "Step 14 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_route",
+      "name": "Step 14 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_mode",
+      "name": "Step 14 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_submode",
+      "name": "Step 14 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s14_entropy",
+      "name": "Step 14 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_note",
+      "name": "Step 15 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_velocity",
+      "name": "Step 15 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_length",
+      "name": "Step 15 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_skip",
+      "name": "Step 15 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_ratchet",
+      "name": "Step 15 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_chord",
+      "name": "Step 15 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_lane",
+      "name": "Step 15 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_route",
+      "name": "Step 15 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_mode",
+      "name": "Step 15 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_submode",
+      "name": "Step 15 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s15_entropy",
+      "name": "Step 15 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_note",
+      "name": "Step 16 Note",
+      "type": "int",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_velocity",
+      "name": "Step 16 Velocity",
+      "type": "int",
+      "min": 1.0,
+      "max": 127.0,
+      "default": 100.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_length",
+      "name": "Step 16 Length",
+      "type": "choice",
+      "choices": [
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8",
+        "1",
+        "1 1/2",
+        "2"
+      ],
+      "min": 0.0,
+      "max": 11.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_skip",
+      "name": "Step 16 Skip",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_ratchet",
+      "name": "Step 16 Ratchet",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "1/16",
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "6/8"
+      ],
+      "min": 0.0,
+      "max": 9.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_chord",
+      "name": "Step 16 Chord",
+      "type": "choice",
+      "choices": [
+        "None",
+        "Oct",
+        "5",
+        "Maj",
+        "Min",
+        "Sus2",
+        "Sus4",
+        "Dim",
+        "Aug",
+        "Maj7",
+        "Min7",
+        "7",
+        "m7♭5",
+        "6",
+        "add9",
+        "m9"
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_lane",
+      "name": "Step 16 Lane",
+      "type": "choice",
+      "choices": [
+        "A",
+        "B",
+        "Both"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_route",
+      "name": "Step 16 Route",
+      "type": "int",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_mode",
+      "name": "Step 16 Mode",
+      "type": "choice",
+      "choices": [
+        "All",
+        "Cycle",
+        "Rev Cycle",
+        "Pick One",
+        "Pick Many"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_submode",
+      "name": "Step 16 Sub Mode",
+      "type": "choice",
+      "choices": [
+        "Step",
+        "Note",
+        "Random"
+      ],
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s16_entropy",
+      "name": "Step 16 Entropy",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 10
+    },
+    {
+      "id": "s1_gate",
+      "name": "Step 1 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s2_gate",
+      "name": "Step 2 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s3_gate",
+      "name": "Step 3 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s4_gate",
+      "name": "Step 4 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s5_gate",
+      "name": "Step 5 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s6_gate",
+      "name": "Step 6 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s7_gate",
+      "name": "Step 7 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s8_gate",
+      "name": "Step 8 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s9_gate",
+      "name": "Step 9 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s10_gate",
+      "name": "Step 10 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s11_gate",
+      "name": "Step 11 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s12_gate",
+      "name": "Step 12 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s13_gate",
+      "name": "Step 13 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s14_gate",
+      "name": "Step 14 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s15_gate",
+      "name": "Step 15 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s16_gate",
+      "name": "Step 16 Gate",
+      "type": "choice",
+      "choices": [
+        "Trig",
+        "Hold"
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 11
+    },
+    {
+      "id": "s1_cc1",
+      "name": "Step 1 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s1_cc2",
+      "name": "Step 1 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s1_cc3",
+      "name": "Step 1 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s1_cc4",
+      "name": "Step 1 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s1_cc5",
+      "name": "Step 1 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s1_cc6",
+      "name": "Step 1 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s1_cc7",
+      "name": "Step 1 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s1_cc8",
+      "name": "Step 1 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc1",
+      "name": "Step 2 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc2",
+      "name": "Step 2 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc3",
+      "name": "Step 2 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc4",
+      "name": "Step 2 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc5",
+      "name": "Step 2 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc6",
+      "name": "Step 2 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc7",
+      "name": "Step 2 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s2_cc8",
+      "name": "Step 2 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc1",
+      "name": "Step 3 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc2",
+      "name": "Step 3 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc3",
+      "name": "Step 3 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc4",
+      "name": "Step 3 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc5",
+      "name": "Step 3 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc6",
+      "name": "Step 3 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc7",
+      "name": "Step 3 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s3_cc8",
+      "name": "Step 3 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc1",
+      "name": "Step 4 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc2",
+      "name": "Step 4 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc3",
+      "name": "Step 4 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc4",
+      "name": "Step 4 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc5",
+      "name": "Step 4 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc6",
+      "name": "Step 4 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc7",
+      "name": "Step 4 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s4_cc8",
+      "name": "Step 4 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc1",
+      "name": "Step 5 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc2",
+      "name": "Step 5 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc3",
+      "name": "Step 5 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc4",
+      "name": "Step 5 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc5",
+      "name": "Step 5 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc6",
+      "name": "Step 5 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc7",
+      "name": "Step 5 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s5_cc8",
+      "name": "Step 5 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc1",
+      "name": "Step 6 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc2",
+      "name": "Step 6 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc3",
+      "name": "Step 6 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc4",
+      "name": "Step 6 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc5",
+      "name": "Step 6 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc6",
+      "name": "Step 6 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc7",
+      "name": "Step 6 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s6_cc8",
+      "name": "Step 6 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc1",
+      "name": "Step 7 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc2",
+      "name": "Step 7 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc3",
+      "name": "Step 7 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc4",
+      "name": "Step 7 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc5",
+      "name": "Step 7 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc6",
+      "name": "Step 7 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc7",
+      "name": "Step 7 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s7_cc8",
+      "name": "Step 7 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc1",
+      "name": "Step 8 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc2",
+      "name": "Step 8 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc3",
+      "name": "Step 8 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc4",
+      "name": "Step 8 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc5",
+      "name": "Step 8 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc6",
+      "name": "Step 8 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc7",
+      "name": "Step 8 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s8_cc8",
+      "name": "Step 8 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc1",
+      "name": "Step 9 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc2",
+      "name": "Step 9 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc3",
+      "name": "Step 9 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc4",
+      "name": "Step 9 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc5",
+      "name": "Step 9 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc6",
+      "name": "Step 9 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc7",
+      "name": "Step 9 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s9_cc8",
+      "name": "Step 9 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc1",
+      "name": "Step 10 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc2",
+      "name": "Step 10 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc3",
+      "name": "Step 10 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc4",
+      "name": "Step 10 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc5",
+      "name": "Step 10 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc6",
+      "name": "Step 10 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc7",
+      "name": "Step 10 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s10_cc8",
+      "name": "Step 10 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc1",
+      "name": "Step 11 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc2",
+      "name": "Step 11 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc3",
+      "name": "Step 11 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc4",
+      "name": "Step 11 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc5",
+      "name": "Step 11 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc6",
+      "name": "Step 11 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc7",
+      "name": "Step 11 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s11_cc8",
+      "name": "Step 11 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc1",
+      "name": "Step 12 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc2",
+      "name": "Step 12 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc3",
+      "name": "Step 12 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc4",
+      "name": "Step 12 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc5",
+      "name": "Step 12 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc6",
+      "name": "Step 12 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc7",
+      "name": "Step 12 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s12_cc8",
+      "name": "Step 12 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc1",
+      "name": "Step 13 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc2",
+      "name": "Step 13 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc3",
+      "name": "Step 13 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc4",
+      "name": "Step 13 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc5",
+      "name": "Step 13 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc6",
+      "name": "Step 13 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc7",
+      "name": "Step 13 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s13_cc8",
+      "name": "Step 13 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc1",
+      "name": "Step 14 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc2",
+      "name": "Step 14 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc3",
+      "name": "Step 14 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc4",
+      "name": "Step 14 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc5",
+      "name": "Step 14 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc6",
+      "name": "Step 14 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc7",
+      "name": "Step 14 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s14_cc8",
+      "name": "Step 14 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc1",
+      "name": "Step 15 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc2",
+      "name": "Step 15 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc3",
+      "name": "Step 15 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc4",
+      "name": "Step 15 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc5",
+      "name": "Step 15 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc6",
+      "name": "Step 15 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc7",
+      "name": "Step 15 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s15_cc8",
+      "name": "Step 15 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc1",
+      "name": "Step 16 CC 1",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc2",
+      "name": "Step 16 CC 2",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc3",
+      "name": "Step 16 CC 3",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc4",
+      "name": "Step 16 CC 4",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc5",
+      "name": "Step 16 CC 5",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc6",
+      "name": "Step 16 CC 6",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc7",
+      "name": "Step 16 CC 7",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "s16_cc8",
+      "name": "Step 16 CC 8",
+      "type": "int",
+      "min": -1.0,
+      "max": 127.0,
+      "default": -1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth1",
+      "name": "CC Smooth 1",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth2",
+      "name": "CC Smooth 2",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth3",
+      "name": "CC Smooth 3",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth4",
+      "name": "CC Smooth 4",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth5",
+      "name": "CC Smooth 5",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth6",
+      "name": "CC Smooth 6",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth7",
+      "name": "CC Smooth 7",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "cc_smooth8",
+      "name": "CC Smooth 8",
+      "type": "int",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 0.0,
+      "versionHint": 12
+    },
+    {
+      "id": "entropy_cc",
+      "name": "Entropy CC",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "versionHint": 12
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix",
+      "type": "int",
+      "min": 0.0,
+      "max": 16.0,
+      "default": 0.0,
+      "versionHint": 13
+    }
+  ]
+}

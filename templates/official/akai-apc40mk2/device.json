@@ -1,0 +1,979 @@
+{
+  "format": "ramuli-device",
+  "schemaVersion": 1,
+  "id": "akai-apc40mk2",
+  "name": "Akai APC40 MKII",
+  "description": "Akai APC40 MKII in Alternate Ableton Live mode (Mode 2: every button momentary, every LED and knob value set by Ramuli). From the APC40 Mk2 Communications Protocol v1.2. Clip pads: row 1 = top.",
+  "ports": [
+    "APC40 mkII",
+    "APC40 MKII",
+    "APC40 Mk2"
+  ],
+  "controls": [
+    {
+      "id": "clip_r1_c1",
+      "kind": "button",
+      "note": 32,
+      "led": true
+    },
+    {
+      "id": "clip_r1_c2",
+      "kind": "button",
+      "note": 33,
+      "led": true
+    },
+    {
+      "id": "clip_r1_c3",
+      "kind": "button",
+      "note": 34,
+      "led": true
+    },
+    {
+      "id": "clip_r1_c4",
+      "kind": "button",
+      "note": 35,
+      "led": true
+    },
+    {
+      "id": "clip_r1_c5",
+      "kind": "button",
+      "note": 36,
+      "led": true
+    },
+    {
+      "id": "clip_r1_c6",
+      "kind": "button",
+      "note": 37,
+      "led": true
+    },
+    {
+      "id": "clip_r1_c7",
+      "kind": "button",
+      "note": 38,
+      "led": true
+    },
+    {
+      "id": "clip_r1_c8",
+      "kind": "button",
+      "note": 39,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c1",
+      "kind": "button",
+      "note": 24,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c2",
+      "kind": "button",
+      "note": 25,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c3",
+      "kind": "button",
+      "note": 26,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c4",
+      "kind": "button",
+      "note": 27,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c5",
+      "kind": "button",
+      "note": 28,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c6",
+      "kind": "button",
+      "note": 29,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c7",
+      "kind": "button",
+      "note": 30,
+      "led": true
+    },
+    {
+      "id": "clip_r2_c8",
+      "kind": "button",
+      "note": 31,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c1",
+      "kind": "button",
+      "note": 16,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c2",
+      "kind": "button",
+      "note": 17,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c3",
+      "kind": "button",
+      "note": 18,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c4",
+      "kind": "button",
+      "note": 19,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c5",
+      "kind": "button",
+      "note": 20,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c6",
+      "kind": "button",
+      "note": 21,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c7",
+      "kind": "button",
+      "note": 22,
+      "led": true
+    },
+    {
+      "id": "clip_r3_c8",
+      "kind": "button",
+      "note": 23,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c1",
+      "kind": "button",
+      "note": 8,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c2",
+      "kind": "button",
+      "note": 9,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c3",
+      "kind": "button",
+      "note": 10,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c4",
+      "kind": "button",
+      "note": 11,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c5",
+      "kind": "button",
+      "note": 12,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c6",
+      "kind": "button",
+      "note": 13,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c7",
+      "kind": "button",
+      "note": 14,
+      "led": true
+    },
+    {
+      "id": "clip_r4_c8",
+      "kind": "button",
+      "note": 15,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c1",
+      "kind": "button",
+      "note": 0,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c2",
+      "kind": "button",
+      "note": 1,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c3",
+      "kind": "button",
+      "note": 2,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c4",
+      "kind": "button",
+      "note": 3,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c5",
+      "kind": "button",
+      "note": 4,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c6",
+      "kind": "button",
+      "note": 5,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c7",
+      "kind": "button",
+      "note": 6,
+      "led": true
+    },
+    {
+      "id": "clip_r5_c8",
+      "kind": "button",
+      "note": 7,
+      "led": true
+    },
+    {
+      "id": "scene_1",
+      "kind": "button",
+      "note": 82,
+      "led": true
+    },
+    {
+      "id": "scene_2",
+      "kind": "button",
+      "note": 83,
+      "led": true
+    },
+    {
+      "id": "scene_3",
+      "kind": "button",
+      "note": 84,
+      "led": true
+    },
+    {
+      "id": "scene_4",
+      "kind": "button",
+      "note": 85,
+      "led": true
+    },
+    {
+      "id": "scene_5",
+      "kind": "button",
+      "note": 86,
+      "led": true
+    },
+    {
+      "id": "rec_arm_1",
+      "kind": "button",
+      "note": 48,
+      "led": true
+    },
+    {
+      "id": "solo_1",
+      "kind": "button",
+      "note": 49,
+      "led": true
+    },
+    {
+      "id": "activator_1",
+      "kind": "button",
+      "note": 50,
+      "led": true
+    },
+    {
+      "id": "track_select_1",
+      "kind": "button",
+      "note": 51,
+      "led": true
+    },
+    {
+      "id": "clip_stop_1",
+      "kind": "button",
+      "note": 52,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_1",
+      "kind": "button",
+      "note": 66,
+      "led": true
+    },
+    {
+      "id": "rec_arm_2",
+      "kind": "button",
+      "note": 48,
+      "channel": 2,
+      "led": true
+    },
+    {
+      "id": "solo_2",
+      "kind": "button",
+      "note": 49,
+      "channel": 2,
+      "led": true
+    },
+    {
+      "id": "activator_2",
+      "kind": "button",
+      "note": 50,
+      "channel": 2,
+      "led": true
+    },
+    {
+      "id": "track_select_2",
+      "kind": "button",
+      "note": 51,
+      "channel": 2,
+      "led": true
+    },
+    {
+      "id": "clip_stop_2",
+      "kind": "button",
+      "note": 52,
+      "channel": 2,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_2",
+      "kind": "button",
+      "note": 66,
+      "channel": 2,
+      "led": true
+    },
+    {
+      "id": "rec_arm_3",
+      "kind": "button",
+      "note": 48,
+      "channel": 3,
+      "led": true
+    },
+    {
+      "id": "solo_3",
+      "kind": "button",
+      "note": 49,
+      "channel": 3,
+      "led": true
+    },
+    {
+      "id": "activator_3",
+      "kind": "button",
+      "note": 50,
+      "channel": 3,
+      "led": true
+    },
+    {
+      "id": "track_select_3",
+      "kind": "button",
+      "note": 51,
+      "channel": 3,
+      "led": true
+    },
+    {
+      "id": "clip_stop_3",
+      "kind": "button",
+      "note": 52,
+      "channel": 3,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_3",
+      "kind": "button",
+      "note": 66,
+      "channel": 3,
+      "led": true
+    },
+    {
+      "id": "rec_arm_4",
+      "kind": "button",
+      "note": 48,
+      "channel": 4,
+      "led": true
+    },
+    {
+      "id": "solo_4",
+      "kind": "button",
+      "note": 49,
+      "channel": 4,
+      "led": true
+    },
+    {
+      "id": "activator_4",
+      "kind": "button",
+      "note": 50,
+      "channel": 4,
+      "led": true
+    },
+    {
+      "id": "track_select_4",
+      "kind": "button",
+      "note": 51,
+      "channel": 4,
+      "led": true
+    },
+    {
+      "id": "clip_stop_4",
+      "kind": "button",
+      "note": 52,
+      "channel": 4,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_4",
+      "kind": "button",
+      "note": 66,
+      "channel": 4,
+      "led": true
+    },
+    {
+      "id": "rec_arm_5",
+      "kind": "button",
+      "note": 48,
+      "channel": 5,
+      "led": true
+    },
+    {
+      "id": "solo_5",
+      "kind": "button",
+      "note": 49,
+      "channel": 5,
+      "led": true
+    },
+    {
+      "id": "activator_5",
+      "kind": "button",
+      "note": 50,
+      "channel": 5,
+      "led": true
+    },
+    {
+      "id": "track_select_5",
+      "kind": "button",
+      "note": 51,
+      "channel": 5,
+      "led": true
+    },
+    {
+      "id": "clip_stop_5",
+      "kind": "button",
+      "note": 52,
+      "channel": 5,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_5",
+      "kind": "button",
+      "note": 66,
+      "channel": 5,
+      "led": true
+    },
+    {
+      "id": "rec_arm_6",
+      "kind": "button",
+      "note": 48,
+      "channel": 6,
+      "led": true
+    },
+    {
+      "id": "solo_6",
+      "kind": "button",
+      "note": 49,
+      "channel": 6,
+      "led": true
+    },
+    {
+      "id": "activator_6",
+      "kind": "button",
+      "note": 50,
+      "channel": 6,
+      "led": true
+    },
+    {
+      "id": "track_select_6",
+      "kind": "button",
+      "note": 51,
+      "channel": 6,
+      "led": true
+    },
+    {
+      "id": "clip_stop_6",
+      "kind": "button",
+      "note": 52,
+      "channel": 6,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_6",
+      "kind": "button",
+      "note": 66,
+      "channel": 6,
+      "led": true
+    },
+    {
+      "id": "rec_arm_7",
+      "kind": "button",
+      "note": 48,
+      "channel": 7,
+      "led": true
+    },
+    {
+      "id": "solo_7",
+      "kind": "button",
+      "note": 49,
+      "channel": 7,
+      "led": true
+    },
+    {
+      "id": "activator_7",
+      "kind": "button",
+      "note": 50,
+      "channel": 7,
+      "led": true
+    },
+    {
+      "id": "track_select_7",
+      "kind": "button",
+      "note": 51,
+      "channel": 7,
+      "led": true
+    },
+    {
+      "id": "clip_stop_7",
+      "kind": "button",
+      "note": 52,
+      "channel": 7,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_7",
+      "kind": "button",
+      "note": 66,
+      "channel": 7,
+      "led": true
+    },
+    {
+      "id": "rec_arm_8",
+      "kind": "button",
+      "note": 48,
+      "channel": 8,
+      "led": true
+    },
+    {
+      "id": "solo_8",
+      "kind": "button",
+      "note": 49,
+      "channel": 8,
+      "led": true
+    },
+    {
+      "id": "activator_8",
+      "kind": "button",
+      "note": 50,
+      "channel": 8,
+      "led": true
+    },
+    {
+      "id": "track_select_8",
+      "kind": "button",
+      "note": 51,
+      "channel": 8,
+      "led": true
+    },
+    {
+      "id": "clip_stop_8",
+      "kind": "button",
+      "note": 52,
+      "channel": 8,
+      "led": true
+    },
+    {
+      "id": "xfade_ab_8",
+      "kind": "button",
+      "note": 66,
+      "channel": 8,
+      "led": true
+    },
+    {
+      "id": "device_left",
+      "kind": "button",
+      "note": 58,
+      "led": true
+    },
+    {
+      "id": "device_right",
+      "kind": "button",
+      "note": 59,
+      "led": true
+    },
+    {
+      "id": "bank_left",
+      "kind": "button",
+      "note": 60,
+      "led": true
+    },
+    {
+      "id": "bank_right",
+      "kind": "button",
+      "note": 61,
+      "led": true
+    },
+    {
+      "id": "device_onoff",
+      "kind": "button",
+      "note": 62,
+      "led": true
+    },
+    {
+      "id": "device_lock",
+      "kind": "button",
+      "note": 63,
+      "led": true
+    },
+    {
+      "id": "clip_device_view",
+      "kind": "button",
+      "note": 64,
+      "led": true
+    },
+    {
+      "id": "detail_view",
+      "kind": "button",
+      "note": 65,
+      "led": true
+    },
+    {
+      "id": "master",
+      "kind": "button",
+      "note": 80,
+      "led": true
+    },
+    {
+      "id": "stop_all_clips",
+      "kind": "button",
+      "note": 81
+    },
+    {
+      "id": "pan",
+      "kind": "button",
+      "note": 87,
+      "led": true
+    },
+    {
+      "id": "sends",
+      "kind": "button",
+      "note": 88,
+      "led": true
+    },
+    {
+      "id": "user",
+      "kind": "button",
+      "note": 89,
+      "led": true
+    },
+    {
+      "id": "metronome",
+      "kind": "button",
+      "note": 90,
+      "led": true
+    },
+    {
+      "id": "play",
+      "kind": "button",
+      "note": 91,
+      "led": true
+    },
+    {
+      "id": "record",
+      "kind": "button",
+      "note": 93,
+      "led": true
+    },
+    {
+      "id": "up",
+      "kind": "button",
+      "note": 94
+    },
+    {
+      "id": "down",
+      "kind": "button",
+      "note": 95
+    },
+    {
+      "id": "right",
+      "kind": "button",
+      "note": 96
+    },
+    {
+      "id": "left",
+      "kind": "button",
+      "note": 97
+    },
+    {
+      "id": "shift",
+      "kind": "button",
+      "note": 98
+    },
+    {
+      "id": "tap_tempo",
+      "kind": "button",
+      "note": 99
+    },
+    {
+      "id": "nudge_minus",
+      "kind": "button",
+      "note": 100
+    },
+    {
+      "id": "nudge_plus",
+      "kind": "button",
+      "note": 101
+    },
+    {
+      "id": "session",
+      "kind": "button",
+      "note": 102,
+      "led": true
+    },
+    {
+      "id": "bank_lock",
+      "kind": "button",
+      "note": 103
+    },
+    {
+      "id": "fader_1",
+      "kind": "fader",
+      "cc": 7
+    },
+    {
+      "id": "fader_2",
+      "kind": "fader",
+      "cc": 7,
+      "channel": 2
+    },
+    {
+      "id": "fader_3",
+      "kind": "fader",
+      "cc": 7,
+      "channel": 3
+    },
+    {
+      "id": "fader_4",
+      "kind": "fader",
+      "cc": 7,
+      "channel": 4
+    },
+    {
+      "id": "fader_5",
+      "kind": "fader",
+      "cc": 7,
+      "channel": 5
+    },
+    {
+      "id": "fader_6",
+      "kind": "fader",
+      "cc": 7,
+      "channel": 6
+    },
+    {
+      "id": "fader_7",
+      "kind": "fader",
+      "cc": 7,
+      "channel": 7
+    },
+    {
+      "id": "fader_8",
+      "kind": "fader",
+      "cc": 7,
+      "channel": 8
+    },
+    {
+      "id": "master_fader",
+      "kind": "fader",
+      "cc": 14
+    },
+    {
+      "id": "crossfader",
+      "kind": "fader",
+      "cc": 15
+    },
+    {
+      "id": "track_knob_1",
+      "kind": "knob",
+      "cc": 48,
+      "led": true
+    },
+    {
+      "id": "track_knob_2",
+      "kind": "knob",
+      "cc": 49,
+      "led": true
+    },
+    {
+      "id": "track_knob_3",
+      "kind": "knob",
+      "cc": 50,
+      "led": true
+    },
+    {
+      "id": "track_knob_4",
+      "kind": "knob",
+      "cc": 51,
+      "led": true
+    },
+    {
+      "id": "track_knob_5",
+      "kind": "knob",
+      "cc": 52,
+      "led": true
+    },
+    {
+      "id": "track_knob_6",
+      "kind": "knob",
+      "cc": 53,
+      "led": true
+    },
+    {
+      "id": "track_knob_7",
+      "kind": "knob",
+      "cc": 54,
+      "led": true
+    },
+    {
+      "id": "track_knob_8",
+      "kind": "knob",
+      "cc": 55,
+      "led": true
+    },
+    {
+      "id": "device_knob_1",
+      "kind": "knob",
+      "cc": 16,
+      "led": true
+    },
+    {
+      "id": "device_knob_2",
+      "kind": "knob",
+      "cc": 17,
+      "led": true
+    },
+    {
+      "id": "device_knob_3",
+      "kind": "knob",
+      "cc": 18,
+      "led": true
+    },
+    {
+      "id": "device_knob_4",
+      "kind": "knob",
+      "cc": 19,
+      "led": true
+    },
+    {
+      "id": "device_knob_5",
+      "kind": "knob",
+      "cc": 20,
+      "led": true
+    },
+    {
+      "id": "device_knob_6",
+      "kind": "knob",
+      "cc": 21,
+      "led": true
+    },
+    {
+      "id": "device_knob_7",
+      "kind": "knob",
+      "cc": 22,
+      "led": true
+    },
+    {
+      "id": "device_knob_8",
+      "kind": "knob",
+      "cc": 23,
+      "led": true
+    },
+    {
+      "id": "tempo",
+      "kind": "encoder",
+      "cc": 13
+    },
+    {
+      "id": "cue_level",
+      "kind": "encoder",
+      "cc": 47
+    }
+  ],
+  "colors": {
+    "off": 0,
+    "on": 127,
+    "stop_on": 1,
+    "stop_blink": 2,
+    "ab_yellow": 1,
+    "ab_orange": 2,
+    "dim": 1,
+    "grey": 2,
+    "white": 3,
+    "red": 5,
+    "red_dim": 7,
+    "orange": 9,
+    "yellow": 13,
+    "green": 21,
+    "mint": 32,
+    "sky": 37,
+    "blue": 45,
+    "blue_dim": 47,
+    "lavender": 48,
+    "pink": 53,
+    "rose": 56,
+    "rose_dim": 59,
+    "chartreuse": 74,
+    "amber": 126,
+    "red_blink": {
+      "velocity": 5,
+      "channel": 14
+    },
+    "blue_blink": {
+      "velocity": 45,
+      "channel": 14
+    }
+  },
+  "init": [
+    "F0 47 7F 29 60 00 04 42 00 01 00 F7",
+    "B0 38 02",
+    "B0 39 02",
+    "B0 3A 02",
+    "B0 3B 02",
+    "B0 3C 02",
+    "B0 3D 02",
+    "B0 3E 02",
+    "B0 3F 02",
+    "B0 18 02",
+    "B0 19 02",
+    "B0 1A 02",
+    "B0 1B 02",
+    "B0 1C 02",
+    "B0 1D 00",
+    "B0 1E 00",
+    "B0 1F 00"
+  ],
+  "exit": [
+    "F0 47 7F 29 60 00 04 40 00 01 00 F7"
+  ]
+}

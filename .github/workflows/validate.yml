@@ -1,0 +1,24 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - name: The validator agrees with Ramuli on every conformance case
+        run: python tools/test_conformance.py
+      - name: Every template and example loads in Ramuli
+        run: python tools/validate.py --all
+      - name: docs/reference.md matches the reference
+        run: python tools/make_reference_md.py --check

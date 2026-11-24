@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ramuli.app/schema/ramuli-device-1.json",
+  "title": "Ramuli controller device profile",
+  "description": "What a MIDI controller is: its controls, the MIDI each one sends, LED feedback and init SysEx. Ramuli's loader also checks what this schema can't (unique control ids and MIDI messages, knobs/faders/encoders on CC).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "id",
+    "controls"
+  ],
+  "properties": {
+    "format": {
+      "const": "ramuli-device"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "id": {
+      "$ref": "#/$defs/fileId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ports": {
+      "description": "Text matched against MIDI port names to find the device.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "colors": {
+      "description": "LED colour name -> note velocity, or {velocity, channel} when the device uses the MIDI channel for the LED's behaviour (blink / pulse).",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 127
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "velocity"
+            ],
+            "properties": {
+              "velocity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "channel": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              }
+            }
+          }
+        ]
+      }
+    },
+    "init": {
+      "description": "Sent when Ramuli connects: SysEx or short MIDI messages.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sysex"
+      }
+    },
+    "exit": {
+      "description": "Sent when Ramuli disconnects.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sysex"
+      }
+    }
+  },
+  "$defs": {
+    "fileId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127
+    },
+    "channel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "sysex": {
+      "description": "Hex bytes: SysEx (\"F0 47 7F 29 60 00 04 42 00 01 00 F7\") or one short MIDI message (\"B0 38 02\").",
+      "type": "string",
+      "pattern": "^\\s*(([Ff]0([ ,]+[0-7][0-9A-Fa-f])*[ ,]+[Ff]7)|([89ABEabe][0-9A-Fa-f]([ ,]+[0-7][0-9A-Fa-f]){2})|([CDcd][0-9A-Fa-f][ ,]+[0-7][0-9A-Fa-f]))\\s*$"
+    },
+    "address": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "note"
+          ]
+        },
+        {
+          "required": [
+            "cc"
+          ]
+        }
+      ],
+      "properties": {
+        "note": {
+          "$ref": "#/$defs/number"
+        },
+        "cc": {
+          "$ref": "#/$defs/number"
+        },
+        "channel": {
+          "$ref": "#/$defs/channel"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/address"
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "knob",
+                  "fader",
+                  "encoder"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cc"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "kind": {
+          "enum": [
+            "button",
+            "knob",
+            "fader",
+            "encoder"
+          ]
+        },
+        "note": {
+          "$ref": "#/$defs/number"
+        },
+        "cc": {
+          "$ref": "#/$defs/number"
+        },
+        "channel": {
+          "$ref": "#/$defs/channel"
+        },
+        "led": {
+          "description": "true = feedback goes to the same note/CC; or where it goes (channel defaults to the control's).",
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/address"
+                }
+              ],
+              "properties": {
+                "note": {
+                  "$ref": "#/$defs/number"
+                },
+                "cc": {
+                  "$ref": "#/$defs/number"
+                },
+                "channel": {
+                  "$ref": "#/$defs/channel"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

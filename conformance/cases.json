@@ -1,0 +1,2738 @@
+{
+  "format": "ramuli-conformance",
+  "version": 1,
+  "description": "Each case edits the example device / mapping (set or remove at a path) and gives the exact error Ramuli reports (null = loads). Ramuli's loader and tools/validate.py must agree on every case. Parameter IDs are checked against reference/ramuli-reference.json.",
+  "device": {
+    "format": "ramuli-device",
+    "schemaVersion": 1,
+    "id": "example-8-knob",
+    "name": "Example 8-knob controller",
+    "description": "A made-up controller: 8 knobs, a fader, an encoder, 8 pads, Shift and two arrows.",
+    "ports": [
+      "Example Controller"
+    ],
+    "controls": [
+      {
+        "id": "knob_1",
+        "kind": "knob",
+        "cc": 48
+      },
+      {
+        "id": "knob_2",
+        "kind": "knob",
+        "cc": 49
+      },
+      {
+        "id": "knob_3",
+        "kind": "knob",
+        "cc": 50
+      },
+      {
+        "id": "knob_4",
+        "kind": "knob",
+        "cc": 51
+      },
+      {
+        "id": "knob_5",
+        "kind": "knob",
+        "cc": 52
+      },
+      {
+        "id": "knob_6",
+        "kind": "knob",
+        "cc": 53
+      },
+      {
+        "id": "knob_7",
+        "kind": "knob",
+        "cc": 54
+      },
+      {
+        "id": "knob_8",
+        "kind": "knob",
+        "cc": 55
+      },
+      {
+        "id": "fader",
+        "kind": "fader",
+        "cc": 7,
+        "channel": 2
+      },
+      {
+        "id": "encoder",
+        "kind": "encoder",
+        "cc": 13
+      },
+      {
+        "id": "pad_1",
+        "kind": "button",
+        "note": 32,
+        "led": true
+      },
+      {
+        "id": "pad_2",
+        "kind": "button",
+        "note": 33,
+        "led": true
+      },
+      {
+        "id": "pad_3",
+        "kind": "button",
+        "note": 34,
+        "led": true
+      },
+      {
+        "id": "pad_4",
+        "kind": "button",
+        "note": 35,
+        "led": true
+      },
+      {
+        "id": "pad_5",
+        "kind": "button",
+        "note": 36,
+        "led": true
+      },
+      {
+        "id": "pad_6",
+        "kind": "button",
+        "note": 37,
+        "led": true
+      },
+      {
+        "id": "pad_7",
+        "kind": "button",
+        "note": 38,
+        "led": true
+      },
+      {
+        "id": "pad_8",
+        "kind": "button",
+        "note": 39,
+        "led": true
+      },
+      {
+        "id": "shift",
+        "kind": "button",
+        "note": 98
+      },
+      {
+        "id": "left",
+        "kind": "button",
+        "note": 97,
+        "led": {
+          "note": 97,
+          "channel": 1
+        }
+      },
+      {
+        "id": "right",
+        "kind": "button",
+        "note": 96,
+        "led": true
+      },
+      {
+        "id": "play",
+        "kind": "button",
+        "cc": 115
+      }
+    ],
+    "colors": {
+      "off": 0,
+      "green": 21,
+      "red": 5,
+      "amber": 9
+    },
+    "init": [
+      "F0 47 7F 29 60 00 04 40 09 07 01 F7"
+    ],
+    "exit": [
+      "F0 47 7F 29 60 00 04 41 09 07 01 F7"
+    ]
+  },
+  "mapping": {
+    "format": "ramuli-mapping",
+    "schemaVersion": 1,
+    "id": "example-8-knob-default",
+    "name": "Example: step editor",
+    "device": "example-8-knob",
+    "description": "Pads pick a step; knobs edit it. Hold a pad to edit that step's CCs. Arrows switch banks; Shift + arrows move the selected step.",
+    "banks": [
+      "Notes",
+      "Globals"
+    ],
+    "modifiers": [
+      "shift",
+      "pad_1",
+      "pad_2"
+    ],
+    "modifierRule": "last-wins",
+    "pickup": "catch",
+    "leds": {
+      "on": "green",
+      "off": "off"
+    },
+    "layers": [
+      {
+        "controls": {
+          "fader": {
+            "param": "xfade"
+          },
+          "encoder": {
+            "param": "transpose"
+          },
+          "left": {
+            "action": "bank_prev"
+          },
+          "right": {
+            "action": "bank_next"
+          },
+          "play": {
+            "action": "play_toggle"
+          },
+          "pad_1": {
+            "action": "step_select",
+            "step": 1
+          },
+          "pad_2": {
+            "action": "step_select",
+            "step": 2
+          },
+          "pad_3": {
+            "action": "step_select",
+            "step": 3
+          },
+          "pad_4": {
+            "action": "step_select",
+            "step": 4
+          },
+          "pad_5": {
+            "param": "s5_skip",
+            "led": {
+              "on": "red"
+            }
+          },
+          "pad_6": {
+            "param": "s6_gate",
+            "press": "momentary"
+          },
+          "pad_7": {
+            "param": "play_mode",
+            "press": "set",
+            "value": 1
+          },
+          "pad_8": {
+            "action": "step_play",
+            "led": {
+              "on": "amber",
+              "off": 1
+            }
+          }
+        }
+      },
+      {
+        "bank": "Notes",
+        "controls": {
+          "knob_1": {
+            "param": "s{step}_note"
+          },
+          "knob_2": {
+            "param": "s{step}_velocity"
+          },
+          "knob_3": {
+            "param": "s{step}_length"
+          },
+          "knob_4": {
+            "param": "s{step}_ratchet"
+          },
+          "knob_5": {
+            "param": "s{step}_chord"
+          },
+          "knob_6": {
+            "param": "s{step}_route",
+            "pickup": "jump"
+          },
+          "knob_7": {
+            "param": "s{step}_note",
+            "stepOffset": 1
+          },
+          "knob_8": {
+            "param": "s{step}_entropy",
+            "pickup": "relative"
+          }
+        }
+      },
+      {
+        "bank": 2,
+        "controls": {
+          "knob_1": {
+            "param": "bpm"
+          },
+          "knob_2": {
+            "param": "swing"
+          },
+          "knob_3": {
+            "param": "pattern_length"
+          }
+        }
+      },
+      {
+        "held": [
+          "shift"
+        ],
+        "controls": {
+          "left": {
+            "action": "step_prev"
+          },
+          "right": {
+            "action": "step_next"
+          },
+          "play": {
+            "action": "stop"
+          }
+        }
+      },
+      {
+        "held": [
+          "pad_1"
+        ],
+        "controls": {
+          "knob_1": {
+            "param": "s1_cc1"
+          },
+          "knob_2": {
+            "param": "s1_cc2"
+          }
+        }
+      },
+      {
+        "bank": "Globals",
+        "held": [
+          "pad_2"
+        ],
+        "controls": {
+          "knob_1": {
+            "param": "cc_smooth1"
+          }
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "the examples load",
+      "device": [],
+      "mapping": [],
+      "error": null
+    },
+    {
+      "name": "device: wrong format",
+      "device": [
+        {
+          "set": [
+            "format"
+          ],
+          "value": "ramuli-mapping"
+        }
+      ],
+      "mapping": [],
+      "error": "format: must be \"ramuli-device\""
+    },
+    {
+      "name": "device: schemaVersion too new",
+      "device": [
+        {
+          "set": [
+            "schemaVersion"
+          ],
+          "value": 99
+        }
+      ],
+      "mapping": [],
+      "error": "schemaVersion: must be 1 to 1"
+    },
+    {
+      "name": "device: schemaVersion missing",
+      "device": [
+        {
+          "remove": [
+            "schemaVersion"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "schemaVersion: missing"
+    },
+    {
+      "name": "device: schemaVersion not whole",
+      "device": [
+        {
+          "set": [
+            "schemaVersion"
+          ],
+          "value": 1.5
+        }
+      ],
+      "mapping": [],
+      "error": "schemaVersion: must be a whole number"
+    },
+    {
+      "name": "device: unknown key",
+      "device": [
+        {
+          "set": [
+            "colour"
+          ],
+          "value": 1
+        }
+      ],
+      "mapping": [],
+      "error": "colour: unknown key"
+    },
+    {
+      "name": "device: bad id",
+      "device": [
+        {
+          "set": [
+            "id"
+          ],
+          "value": "Bad Id"
+        }
+      ],
+      "mapping": [],
+      "error": "id: \"Bad Id\" may only use a-z, 0-9, _ and -"
+    },
+    {
+      "name": "device: id missing",
+      "device": [
+        {
+          "remove": [
+            "id"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "id: must be a non-empty string"
+    },
+    {
+      "name": "device: name empty",
+      "device": [
+        {
+          "set": [
+            "name"
+          ],
+          "value": ""
+        }
+      ],
+      "mapping": [],
+      "error": "name: must be a non-empty string"
+    },
+    {
+      "name": "device: ports not an array",
+      "device": [
+        {
+          "set": [
+            "ports"
+          ],
+          "value": "APC"
+        }
+      ],
+      "mapping": [],
+      "error": "ports: must be an array"
+    },
+    {
+      "name": "device: port not a string",
+      "device": [
+        {
+          "set": [
+            "ports"
+          ],
+          "value": [
+            1
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "ports[0]: must be a non-empty string"
+    },
+    {
+      "name": "device: controls missing",
+      "device": [
+        {
+          "remove": [
+            "controls"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "controls: missing"
+    },
+    {
+      "name": "device: controls empty",
+      "device": [
+        {
+          "set": [
+            "controls"
+          ],
+          "value": []
+        }
+      ],
+      "mapping": [],
+      "error": "controls: must list 1 to 512 controls"
+    },
+    {
+      "name": "device: control not an object",
+      "device": [
+        {
+          "set": [
+            "controls",
+            0
+          ],
+          "value": "knob"
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0]: must be an object"
+    },
+    {
+      "name": "device: control unknown key",
+      "device": [
+        {
+          "set": [
+            "controls",
+            0,
+            "colour"
+          ],
+          "value": 1
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0].colour: unknown key"
+    },
+    {
+      "name": "device: duplicate control id",
+      "device": [
+        {
+          "set": [
+            "controls",
+            1,
+            "id"
+          ],
+          "value": "knob_1"
+        }
+      ],
+      "mapping": [],
+      "error": "controls[1].id: \"knob_1\" is used twice"
+    },
+    {
+      "name": "device: control id with capitals",
+      "device": [
+        {
+          "set": [
+            "controls",
+            1,
+            "id"
+          ],
+          "value": "Knob"
+        }
+      ],
+      "mapping": [],
+      "error": "controls[1].id: \"Knob\" may only use a-z, 0-9, _"
+    },
+    {
+      "name": "device: control kind missing",
+      "device": [
+        {
+          "remove": [
+            "controls",
+            0,
+            "kind"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0].kind: missing"
+    },
+    {
+      "name": "device: bad kind",
+      "device": [
+        {
+          "set": [
+            "controls",
+            0,
+            "kind"
+          ],
+          "value": "slider"
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0].kind: must be \"button\", \"knob\", \"fader\" or \"encoder\""
+    },
+    {
+      "name": "device: note and cc",
+      "device": [
+        {
+          "set": [
+            "controls",
+            0,
+            "note"
+          ],
+          "value": 1
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0]: needs exactly one of \"note\" or \"cc\""
+    },
+    {
+      "name": "device: neither note nor cc",
+      "device": [
+        {
+          "remove": [
+            "controls",
+            0,
+            "cc"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0]: needs exactly one of \"note\" or \"cc\""
+    },
+    {
+      "name": "device: cc out of range",
+      "device": [
+        {
+          "set": [
+            "controls",
+            0,
+            "cc"
+          ],
+          "value": 128
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0].cc: must be 0 to 127"
+    },
+    {
+      "name": "device: cc not whole",
+      "device": [
+        {
+          "set": [
+            "controls",
+            0,
+            "cc"
+          ],
+          "value": 4.5
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0].cc: must be a whole number"
+    },
+    {
+      "name": "device: cc a boolean",
+      "device": [
+        {
+          "set": [
+            "controls",
+            0,
+            "cc"
+          ],
+          "value": true
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0].cc: must be a whole number"
+    },
+    {
+      "name": "device: channel out of range",
+      "device": [
+        {
+          "set": [
+            "controls",
+            8,
+            "channel"
+          ],
+          "value": 17
+        }
+      ],
+      "mapping": [],
+      "error": "controls[8].channel: must be 1 to 16"
+    },
+    {
+      "name": "device: knob on a note",
+      "device": [
+        {
+          "remove": [
+            "controls",
+            0,
+            "cc"
+          ]
+        },
+        {
+          "set": [
+            "controls",
+            0,
+            "note"
+          ],
+          "value": 3
+        }
+      ],
+      "mapping": [],
+      "error": "controls[0]: knobs, faders and encoders send \"cc\""
+    },
+    {
+      "name": "device: same MIDI message",
+      "device": [
+        {
+          "set": [
+            "controls",
+            1,
+            "cc"
+          ],
+          "value": 48
+        }
+      ],
+      "mapping": [],
+      "error": "controls[1]: same MIDI message as \"knob_1\""
+    },
+    {
+      "name": "device: led unknown key",
+      "device": [
+        {
+          "set": [
+            "controls",
+            10,
+            "led"
+          ],
+          "value": {
+            "velocity": 1
+          }
+        }
+      ],
+      "mapping": [],
+      "error": "controls[10].led.velocity: unknown key"
+    },
+    {
+      "name": "device: led as array",
+      "device": [
+        {
+          "set": [
+            "controls",
+            10,
+            "led"
+          ],
+          "value": [
+            32
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "controls[10].led: must be an object"
+    },
+    {
+      "name": "device: led on another channel",
+      "device": [
+        {
+          "set": [
+            "controls",
+            10,
+            "led"
+          ],
+          "value": {
+            "note": 32,
+            "channel": 2
+          }
+        }
+      ],
+      "mapping": [],
+      "error": null
+    },
+    {
+      "name": "device: led false",
+      "device": [
+        {
+          "set": [
+            "controls",
+            10,
+            "led"
+          ],
+          "value": false
+        }
+      ],
+      "mapping": [],
+      "error": null
+    },
+    {
+      "name": "device: colours not an object",
+      "device": [
+        {
+          "set": [
+            "colors"
+          ],
+          "value": [
+            1
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "colors: must be an object"
+    },
+    {
+      "name": "device: colour out of range",
+      "device": [
+        {
+          "set": [
+            "colors"
+          ],
+          "value": {
+            "green": 200
+          }
+        }
+      ],
+      "mapping": [],
+      "error": "colors.green: must be 0 to 127"
+    },
+    {
+      "name": "device: colour name with capitals",
+      "device": [
+        {
+          "set": [
+            "colors"
+          ],
+          "value": {
+            "Green": 1
+          }
+        }
+      ],
+      "mapping": [],
+      "error": "colors.Green: \"Green\" may only use a-z, 0-9, _ and -"
+    },
+    {
+      "name": "device: colour objects (then the mapping misses its colour names)",
+      "device": [
+        {
+          "set": [
+            "colors"
+          ],
+          "value": {
+            "red_blink": {
+              "velocity": 5,
+              "channel": 15
+            }
+          }
+        }
+      ],
+      "mapping": [],
+      "error": "leds.on: no colour \"green\" in example-8-knob's \"colors\""
+    },
+    {
+      "name": "device: colour object bad channel",
+      "device": [
+        {
+          "set": [
+            "colors"
+          ],
+          "value": {
+            "red_blink": {
+              "velocity": 5,
+              "channel": 17
+            }
+          }
+        }
+      ],
+      "mapping": [],
+      "error": "colors.red_blink.channel: must be 1 to 16"
+    },
+    {
+      "name": "device: colour object no velocity",
+      "device": [
+        {
+          "set": [
+            "colors"
+          ],
+          "value": {
+            "red_blink": {
+              "channel": 2
+            }
+          }
+        }
+      ],
+      "mapping": [],
+      "error": "colors.red_blink.velocity: missing"
+    },
+    {
+      "name": "device: colour object unknown key",
+      "device": [
+        {
+          "set": [
+            "colors"
+          ],
+          "value": {
+            "red_blink": {
+              "velocity": 5,
+              "blink": true
+            }
+          }
+        }
+      ],
+      "mapping": [],
+      "error": "colors.red_blink.blink: unknown key"
+    },
+    {
+      "name": "device: init not an array",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": "F0 F7"
+        }
+      ],
+      "mapping": [],
+      "error": "init: must be an array"
+    },
+    {
+      "name": "device: sysex unterminated",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": [
+            "F0 47 7F"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "init[0]: SysEx must start with F0 and end with F7"
+    },
+    {
+      "name": "device: short message wrong length",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": [
+            "B0 38"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "init[0]: must be SysEx (F0 ... F7) or one short MIDI message such as \"B0 38 02\""
+    },
+    {
+      "name": "device: not a status byte",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": [
+            "47 7F F7"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "init[0]: must be SysEx (F0 ... F7) or one short MIDI message such as \"B0 38 02\""
+    },
+    {
+      "name": "device: bad hex",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": [
+            "F0 G1 F7"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "init[0]: \"G1\" isn't a hex byte (write e.g. \"F0 47 7F F7\")"
+    },
+    {
+      "name": "device: sysex data byte too big",
+      "device": [
+        {
+          "set": [
+            "exit"
+          ],
+          "value": [
+            "F0 80 F7"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "exit[0]: SysEx data bytes must be 00 to 7F"
+    },
+    {
+      "name": "device: short message data byte too big",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": [
+            "B0 38 80"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "init[0]: data bytes must be 00 to 7F"
+    },
+    {
+      "name": "device: empty message",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": [
+            " "
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": "init[0]: is empty"
+    },
+    {
+      "name": "device: short messages and sysex",
+      "device": [
+        {
+          "set": [
+            "init"
+          ],
+          "value": [
+            "B0 38 02",
+            "C0 05",
+            "F0 01 F7",
+            "b0,38,02"
+          ]
+        }
+      ],
+      "mapping": [],
+      "error": null
+    },
+    {
+      "name": "mapping: wrong device",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "device"
+          ],
+          "value": "other"
+        }
+      ],
+      "error": "device: is \"other\" but the device profile is \"example-8-knob\""
+    },
+    {
+      "name": "mapping: device missing",
+      "device": [],
+      "mapping": [
+        {
+          "remove": [
+            "device"
+          ]
+        }
+      ],
+      "error": "device: must be a non-empty string"
+    },
+    {
+      "name": "mapping: unknown key",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "colour"
+          ],
+          "value": 1
+        }
+      ],
+      "error": "colour: unknown key"
+    },
+    {
+      "name": "mapping: bad pickup",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "pickup"
+          ],
+          "value": "grab"
+        }
+      ],
+      "error": "pickup: must be \"catch\", \"jump\" or \"relative\""
+    },
+    {
+      "name": "mapping: bad modifier rule",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "modifierRule"
+          ],
+          "value": "first"
+        }
+      ],
+      "error": "modifierRule: must be \"last-wins\", \"priority\" or \"chord\""
+    },
+    {
+      "name": "mapping: duplicate bank",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            "A",
+            "A"
+          ]
+        }
+      ],
+      "error": "banks[1]: \"A\" is used twice"
+    },
+    {
+      "name": "mapping: too many banks",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16"
+          ]
+        }
+      ],
+      "error": "banks: must name 1 to 16 banks"
+    },
+    {
+      "name": "mapping: bank objects",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "slots": [
+                "note",
+                "velocity"
+              ],
+              "display": "notes"
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "mapping: empty slots",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "slots": []
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": "banks[0].slots: must list 1 to 16 slots"
+    },
+    {
+      "name": "mapping: bad display",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "display": "grid"
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": "banks[0].display: must be \"notes\" or \"cc\""
+    },
+    {
+      "name": "mapping: bank without name",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "slots": [
+                "note"
+              ]
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": "banks[0].name: must be a non-empty string"
+    },
+    {
+      "name": "mapping: bank unknown key",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "colour": 1
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": "banks[0].colour: unknown key"
+    },
+    {
+      "name": "mapping: slot with capitals",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "slots": [
+                "Note"
+              ]
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": "banks[0].slots[0]: \"Note\" may only use a-z, 0-9, _"
+    },
+    {
+      "name": "mapping: modifier is a knob",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "modifiers"
+          ],
+          "value": [
+            "knob_1"
+          ]
+        }
+      ],
+      "error": "modifiers[0]: modifiers must be buttons"
+    },
+    {
+      "name": "mapping: modifier unknown",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "modifiers"
+          ],
+          "value": [
+            "nope"
+          ]
+        }
+      ],
+      "error": "modifiers[0]: \"nope\" isn't a control of example-8-knob"
+    },
+    {
+      "name": "mapping: modifier twice",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "modifiers"
+          ],
+          "value": [
+            "shift",
+            "shift"
+          ]
+        }
+      ],
+      "error": "modifiers[1]: listed twice"
+    },
+    {
+      "name": "mapping: leds unknown colour",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "leds"
+          ],
+          "value": {
+            "on": "blue"
+          }
+        }
+      ],
+      "error": "leds.on: no colour \"blue\" in example-8-knob's \"colors\""
+    },
+    {
+      "name": "mapping: leds byValue",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "leds"
+          ],
+          "value": {
+            "byValue": [
+              "green",
+              3
+            ]
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "mapping: layers missing",
+      "device": [],
+      "mapping": [
+        {
+          "remove": [
+            "layers"
+          ]
+        }
+      ],
+      "error": "layers: missing"
+    },
+    {
+      "name": "mapping: layers empty",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers"
+          ],
+          "value": []
+        }
+      ],
+      "error": "layers: needs at least one layer"
+    },
+    {
+      "name": "layer: unknown bank name",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            1,
+            "bank"
+          ],
+          "value": "Drums"
+        }
+      ],
+      "error": "layers[1].bank: no bank named \"Drums\""
+    },
+    {
+      "name": "layer: bank out of range",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            2,
+            "bank"
+          ],
+          "value": 3
+        }
+      ],
+      "error": "layers[2].bank: must be 1 to 2"
+    },
+    {
+      "name": "layer: same bank twice",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            2,
+            "bank"
+          ],
+          "value": 1
+        }
+      ],
+      "error": "layers[2]: another layer has the same view, bank and held modifiers"
+    },
+    {
+      "name": "layer: held not a modifier",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            3,
+            "held"
+          ],
+          "value": [
+            "pad_3"
+          ]
+        }
+      ],
+      "error": "layers[3].held[0]: \"pad_3\" isn't in \"modifiers\""
+    },
+    {
+      "name": "layer: held twice",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            3,
+            "held"
+          ],
+          "value": [
+            "shift",
+            "shift"
+          ]
+        }
+      ],
+      "error": "layers[3].held[1]: listed twice"
+    },
+    {
+      "name": "layer: two held need chord",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            3,
+            "held"
+          ],
+          "value": [
+            "shift",
+            "pad_1"
+          ]
+        }
+      ],
+      "error": "layers[3].held: more than one held modifier needs \"modifierRule\": \"chord\""
+    },
+    {
+      "name": "layer: two held with chord",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "modifierRule"
+          ],
+          "value": "chord"
+        },
+        {
+          "set": [
+            "layers",
+            3,
+            "held"
+          ],
+          "value": [
+            "shift",
+            "pad_1"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "layer: held control mapped",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            3,
+            "controls",
+            "shift"
+          ],
+          "value": {
+            "action": "stop"
+          }
+        }
+      ],
+      "error": "layers[3].controls.shift: is held in this layer, so it can't also be mapped here"
+    },
+    {
+      "name": "layer: unknown control",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            1,
+            "controls",
+            "knob_9"
+          ],
+          "value": {
+            "param": "bpm"
+          }
+        }
+      ],
+      "error": "layers[1].controls.knob_9: \"knob_9\" isn't a control of example-8-knob"
+    },
+    {
+      "name": "layer: controls missing",
+      "device": [],
+      "mapping": [
+        {
+          "remove": [
+            "layers",
+            1,
+            "controls"
+          ]
+        }
+      ],
+      "error": "layers[1].controls: missing"
+    },
+    {
+      "name": "layer: view",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            3,
+            "view"
+          ],
+          "value": "entropy"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "layer: bad view",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            3,
+            "view"
+          ],
+          "value": "mixer"
+        }
+      ],
+      "error": "layers[3].view: must be \"routes\", \"entropy\" or \"matrix\""
+    },
+    {
+      "name": "layer: unknown key",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "colour"
+          ],
+          "value": 1
+        }
+      ],
+      "error": "layers[0].colour: unknown key"
+    },
+    {
+      "name": "param: unknown parameter",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bmp"
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.param: no parameter \"bmp\""
+    },
+    {
+      "name": "param: unknown step parameter",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{step}_nope"
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.param: no parameter \"s{step}_nope\""
+    },
+    {
+      "name": "param: stepOffset without {step}",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bpm",
+            "stepOffset": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.stepOffset: only for params with \"{step}\""
+    },
+    {
+      "name": "param: stepOffset out of range",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{step}_note",
+            "stepOffset": 16
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.stepOffset: must be -15 to 15"
+    },
+    {
+      "name": "param: param and action",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bpm",
+            "action": "play"
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1: needs exactly one of \"param\" or \"action\""
+    },
+    {
+      "name": "param: press on a knob",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bpm",
+            "press": "toggle"
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.press: only for buttons"
+    },
+    {
+      "name": "param: action on a knob",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "action": "play"
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.action: actions need a button"
+    },
+    {
+      "name": "param: typo key",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bpm",
+            "pikcup": "jump"
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.pikcup: unknown key"
+    },
+    {
+      "name": "param: pickup on an encoder",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "encoder"
+          ],
+          "value": {
+            "param": "bpm",
+            "pickup": "jump"
+          }
+        }
+      ],
+      "error": "layers[0].controls.encoder.pickup: encoders don't need pickup"
+    },
+    {
+      "name": "param: pickup on a button",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "pickup": "jump"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.pickup: only for knobs and faders"
+    },
+    {
+      "name": "param: bad press",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "press": "hold"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.press: must be \"toggle\", \"momentary\", \"set\" or \"cycle\""
+    },
+    {
+      "name": "param: set without value",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "press": "set"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: \"press\": \"set\" needs a \"value\""
+    },
+    {
+      "name": "param: value with cycle",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "press": "cycle",
+            "value": 120
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: \"value\" is only for \"press\": \"set\" or \"toggle\""
+    },
+    {
+      "name": "param: value not a number",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "press": "set",
+            "value": "fast"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.value: must be a number"
+    },
+    {
+      "name": "param: toggle with value",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "record",
+            "value": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "param: led on a knob",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bpm",
+            "led": {
+              "on": 1
+            }
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.led: only for buttons (knobs and faders show their value on the ring)"
+    },
+    {
+      "name": "param: led colour unknown",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "led": {
+              "on": "pink"
+            }
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.led.on: no colour \"pink\" in example-8-knob's \"colors\""
+    },
+    {
+      "name": "param: led colour out of range",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "led": {
+              "on": 128
+            }
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.led.on: must be 0 to 127"
+    },
+    {
+      "name": "param: led unknown key",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "bpm",
+            "led": {
+              "glow": 1
+            }
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.led.glow: unknown key"
+    },
+    {
+      "name": "param: byValue empty",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "s5_lane",
+            "led": {
+              "byValue": []
+            }
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.led.byValue: needs at least one colour"
+    },
+    {
+      "name": "param: allSteps",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{step}_note",
+            "allSteps": true
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "param: allSteps without {step}",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bpm",
+            "allSteps": true
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.allSteps: needs a param with \"{step}\""
+    },
+    {
+      "name": "param: allSteps not a boolean",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{step}_note",
+            "allSteps": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.allSteps: must be true or false"
+    },
+    {
+      "name": "param: allSteps on a button",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "param": "s{step}_note",
+            "allSteps": true
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.allSteps: only for knobs and faders"
+    },
+    {
+      "name": "param: tick",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "encoder"
+          ],
+          "value": {
+            "param": "bpm",
+            "tick": 0.1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "param: tick zero",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "encoder"
+          ],
+          "value": {
+            "param": "bpm",
+            "tick": 0
+          }
+        }
+      ],
+      "error": "layers[0].controls.encoder.tick: must be a number above 0"
+    },
+    {
+      "name": "param: tick on a knob",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "bpm",
+            "tick": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.tick: only for encoders"
+    },
+    {
+      "name": "param: {slot} with slots",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "slots": [
+                "note",
+                "velocity"
+              ]
+            },
+            "Globals"
+          ]
+        },
+        {
+          "set": [
+            "layers",
+            1,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{step}_{slot}"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "param: {slot} with a bad slot",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "slots": [
+                "note",
+                "nope"
+              ]
+            },
+            "Globals"
+          ]
+        },
+        {
+          "set": [
+            "layers",
+            1,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{step}_{slot}"
+          }
+        }
+      ],
+      "error": "layers[1].controls.knob_1.param: no parameter \"s1_nope\" (slot \"nope\")"
+    },
+    {
+      "name": "param: {slot} without slots",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "slots": [
+                "note"
+              ]
+            },
+            "Globals"
+          ]
+        },
+        {
+          "set": [
+            "layers",
+            2,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{step}_{slot}"
+          }
+        }
+      ],
+      "error": "layers[2].controls.knob_1.param: \"{slot}\" needs a bank with \"slots\""
+    },
+    {
+      "name": "action ok: swap_lanes",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "swap_lanes"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: snapshot",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "snapshot"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: focus_next",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "focus_next"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: step_record",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_record",
+            "stepOffset": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: step_swap",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_swap",
+            "step": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: matrix_cell",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "matrix_cell",
+            "row": 5,
+            "col": 8
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: matrix_scroll",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "matrix_scroll",
+            "direction": "left"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: bank_select",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "bank_select",
+            "bank": "Globals"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: view_select",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "view_select",
+            "bank": "Globals",
+            "step": 9
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: slot_select",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "slot_select",
+            "slot": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: view_toggle",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "view_toggle",
+            "view": "matrix"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: focus_instance",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "focus_instance",
+            "instance": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action ok: step_clear",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_clear",
+            "stepOffset": -2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action: unknown action",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "jump"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.action: unknown action \"jump\""
+    },
+    {
+      "name": "action: bank_select needs bank",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "bank_select"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: \"bank_select\" needs \"bank\""
+    },
+    {
+      "name": "action: bank out of range",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "bank_select",
+            "bank": 9
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.bank: must be 1 to 2"
+    },
+    {
+      "name": "action: step out of range",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_select",
+            "step": 17
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.step: must be 1 to 16"
+    },
+    {
+      "name": "action: arg not used",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "play",
+            "step": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.step: not used by \"play\""
+    },
+    {
+      "name": "action: step and stepOffset",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_play",
+            "step": 1,
+            "stepOffset": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: use \"step\" or \"stepOffset\", not both"
+    },
+    {
+      "name": "action: instance not whole",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "focus_instance",
+            "instance": 1.5
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.instance: must be a whole number"
+    },
+    {
+      "name": "action: instance missing",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "focus_instance"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: \"focus_instance\" needs \"instance\""
+    },
+    {
+      "name": "action: row out of range",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "matrix_cell",
+            "row": 6,
+            "col": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.row: must be 1 to 5"
+    },
+    {
+      "name": "action: col missing",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "matrix_cell",
+            "row": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: \"matrix_cell\" needs \"col\""
+    },
+    {
+      "name": "action: bad direction",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "matrix_scroll",
+            "direction": "back"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.direction: must be \"up\", \"down\", \"left\" or \"right\""
+    },
+    {
+      "name": "action: bad view",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "view_toggle",
+            "view": "mixer"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.view: must be \"routes\", \"entropy\" or \"matrix\""
+    },
+    {
+      "name": "action: view_select needs step",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "view_select",
+            "bank": 2
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: \"view_select\" needs \"step\""
+    },
+    {
+      "name": "action: view not used",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "play",
+            "view": "routes"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.view: not used by \"play\""
+    },
+    {
+      "name": "action: action not a string",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": 3
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.action: must be a non-empty string"
+    },
+    {
+      "name": "action: action unknown key",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "play",
+            "colour": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.colour: unknown key"
+    }
+  ]
+}

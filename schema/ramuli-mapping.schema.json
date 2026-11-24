@@ -1,0 +1,678 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ramuli.app/schema/ramuli-mapping-1.json",
+  "title": "Ramuli controller mapping",
+  "description": "What a device's controls do in Ramuli: layers by bank and held modifiers, each mapping controls to host parameters or actions. Ramuli's loader also checks what this schema can't: control ids exist on the device, held controls are listed in modifiers, bank names/numbers exist, a layer's (bank, held) is unique, parameter IDs exist, and which binding keys suit the control's kind.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "id",
+    "device",
+    "layers"
+  ],
+  "properties": {
+    "format": {
+      "const": "ramuli-mapping"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device": {
+      "description": "The device profile's id.",
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "banks": {
+      "description": "Banks, in order (their count = number of banks). Each is a name, or {name, slots, display}: \"slots\" lists what \"{slot}\" can be in that bank (slot_select picks one), \"display\" is the editor view that follows the bank. Default: one bank.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slots": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                }
+              },
+              "display": {
+                "enum": [
+                  "notes",
+                  "cc"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "modifiers": {
+      "description": "Buttons that act as modifiers while held, in priority order.",
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/controlId"
+      }
+    },
+    "modifierRule": {
+      "enum": [
+        "last-wins",
+        "priority",
+        "chord"
+      ],
+      "default": "last-wins"
+    },
+    "pickup": {
+      "$ref": "#/$defs/pickup"
+    },
+    "leds": {
+      "$ref": "#/$defs/ledColors",
+      "description": "Default button LED colours. Default on 127, off 0."
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    }
+  },
+  "$defs": {
+    "controlId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "pickup": {
+      "enum": [
+        "catch",
+        "jump",
+        "relative"
+      ],
+      "default": "catch"
+    },
+    "color": {
+      "description": "Note velocity 0-127, or a colour name from the device's \"colors\".",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+$"
+        }
+      ]
+    },
+    "ledColors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "$ref": "#/$defs/color"
+        },
+        "off": {
+          "$ref": "#/$defs/color"
+        },
+        "dim": {
+          "$ref": "#/$defs/color",
+          "description": "Third state (e.g. a step that is recording)."
+        },
+        "byValue": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/color"
+          },
+          "description": "Param bindings: a colour per option of the parameter."
+        }
+      }
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "stepOffset": {
+      "type": "integer",
+      "minimum": -15,
+      "maximum": 15
+    },
+    "bankRef": {
+      "description": "Bank number (1-based) or name.",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "controls"
+      ],
+      "properties": {
+        "bank": {
+          "$ref": "#/$defs/bankRef",
+          "description": "Omit = every bank."
+        },
+        "held": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/controlId"
+          }
+        },
+        "controls": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "view": {
+          "$ref": "#/$defs/view",
+          "description": "Only while this controller view is open (checked before the normal layers)."
+        }
+      }
+    },
+    "binding": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/paramBinding"
+        },
+        {
+          "$ref": "#/$defs/actionBinding"
+        }
+      ]
+    },
+    "paramBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "param"
+      ],
+      "properties": {
+        "param": {
+          "description": "Host parameter ID; \"{step}\" = selected step + stepOffset.",
+          "type": "string",
+          "minLength": 1
+        },
+        "stepOffset": {
+          "$ref": "#/$defs/stepOffset"
+        },
+        "press": {
+          "description": "Buttons only. toggle: not at minimum -> minimum, else \"value\" (or maximum). cycle: next option, wrapping.",
+          "enum": [
+            "toggle",
+            "momentary",
+            "set",
+            "cycle"
+          ],
+          "default": "toggle"
+        },
+        "value": {
+          "description": "press set: the plain value to set; press toggle: the \"on\" value.",
+          "type": "number"
+        },
+        "pickup": {
+          "$ref": "#/$defs/pickup",
+          "description": "Knobs and faders only."
+        },
+        "led": {
+          "$ref": "#/$defs/ledColors",
+          "description": "Buttons only: lit while the parameter is on (>= half) or at its \"set\" value."
+        },
+        "allSteps": {
+          "description": "Knobs and faders on a \"{step}\" param: the movement is added to that parameter on all 16 steps.",
+          "type": "boolean"
+        },
+        "tick": {
+          "description": "Encoders: plain units per tick (default: one option, or 1/127 of the range).",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "press": {
+                "const": "set"
+              }
+            },
+            "required": [
+              "press"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "press": {
+                "enum": [
+                  "momentary",
+                  "cycle"
+                ]
+              }
+            },
+            "required": [
+              "press"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "actionBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "bank_next",
+            "bank_prev",
+            "bank_select",
+            "step_select",
+            "step_next",
+            "step_prev",
+            "play",
+            "stop",
+            "play_toggle",
+            "step_play",
+            "step_clear",
+            "focus_instance",
+            "slot_select",
+            "view_toggle",
+            "view_select",
+            "swap_lanes",
+            "snapshot",
+            "reset",
+            "step_record",
+            "focus_next",
+            "focus_prev",
+            "step_swap",
+            "step_copy",
+            "matrix_cell",
+            "matrix_scroll"
+          ]
+        },
+        "bank": {
+          "$ref": "#/$defs/bankRef"
+        },
+        "step": {
+          "$ref": "#/$defs/step"
+        },
+        "stepOffset": {
+          "$ref": "#/$defs/stepOffset"
+        },
+        "instance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "led": {
+          "$ref": "#/$defs/ledColors"
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "view": {
+          "$ref": "#/$defs/view"
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "matrix_cell: window row (next step)."
+        },
+        "col": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "matrix_cell: window column (after step)."
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "bank_select"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bank"
+            ],
+            "properties": {
+              "step": false,
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "step_select"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "step"
+            ],
+            "properties": {
+              "bank": false,
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "focus_instance"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "instance"
+            ],
+            "properties": {
+              "bank": false,
+              "step": false,
+              "stepOffset": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "slot_select"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "slot"
+            ],
+            "properties": {
+              "bank": false,
+              "step": false,
+              "stepOffset": false,
+              "instance": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "view_toggle"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "view"
+            ],
+            "properties": {
+              "bank": false,
+              "step": false,
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "view_select"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bank",
+              "step"
+            ],
+            "properties": {
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "matrix_cell"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "row",
+              "col"
+            ],
+            "properties": {
+              "bank": false,
+              "step": false,
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "matrix_scroll"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "direction"
+            ],
+            "properties": {
+              "bank": false,
+              "step": false,
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "step_play",
+                  "step_clear",
+                  "step_record",
+                  "step_swap",
+                  "step_copy"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bank": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            },
+            "not": {
+              "required": [
+                "step",
+                "stepOffset"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "bank_next",
+                  "bank_prev",
+                  "step_next",
+                  "step_prev",
+                  "play",
+                  "stop",
+                  "play_toggle",
+                  "swap_lanes",
+                  "snapshot",
+                  "reset",
+                  "focus_next",
+                  "focus_prev"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bank": false,
+              "step": false,
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false
+            }
+          }
+        }
+      ]
+    },
+    "view": {
+      "enum": [
+        "routes",
+        "entropy",
+        "matrix"
+      ]
+    }
+  }
+}

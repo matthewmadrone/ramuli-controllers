@@ -1,0 +1,75 @@
+{
+  "format": "ramuli-mapping",
+  "schemaVersion": 1,
+  "id": "example-8-knob-default",
+  "name": "Example: step editor",
+  "device": "example-8-knob",
+  "description": "Pads pick a step; knobs edit it. Hold a pad to edit that step's CCs. Arrows switch banks; Shift + arrows move the selected step.",
+  "banks": ["Notes", "Globals"],
+  "modifiers": ["shift", "pad_1", "pad_2"],
+  "modifierRule": "last-wins",
+  "pickup": "catch",
+  "leds": { "on": "green", "off": "off" },
+  "layers": [
+    {
+      "controls": {
+        "fader": { "param": "xfade" },
+        "encoder": { "param": "transpose" },
+        "left": { "action": "bank_prev" },
+        "right": { "action": "bank_next" },
+        "play": { "action": "play_toggle" },
+        "pad_1": { "action": "step_select", "step": 1 },
+        "pad_2": { "action": "step_select", "step": 2 },
+        "pad_3": { "action": "step_select", "step": 3 },
+        "pad_4": { "action": "step_select", "step": 4 },
+        "pad_5": { "param": "s5_skip", "led": { "on": "red" } },
+        "pad_6": { "param": "s6_gate", "press": "momentary" },
+        "pad_7": { "param": "play_mode", "press": "set", "value": 1 },
+        "pad_8": { "action": "step_play", "led": { "on": "amber", "off": 1 } }
+      }
+    },
+    {
+      "bank": "Notes",
+      "controls": {
+        "knob_1": { "param": "s{step}_note" },
+        "knob_2": { "param": "s{step}_velocity" },
+        "knob_3": { "param": "s{step}_length" },
+        "knob_4": { "param": "s{step}_ratchet" },
+        "knob_5": { "param": "s{step}_chord" },
+        "knob_6": { "param": "s{step}_route", "pickup": "jump" },
+        "knob_7": { "param": "s{step}_note", "stepOffset": 1 },
+        "knob_8": { "param": "s{step}_entropy", "pickup": "relative" }
+      }
+    },
+    {
+      "bank": 2,
+      "controls": {
+        "knob_1": { "param": "bpm" },
+        "knob_2": { "param": "swing" },
+        "knob_3": { "param": "pattern_length" }
+      }
+    },
+    {
+      "held": ["shift"],
+      "controls": {
+        "left": { "action": "step_prev" },
+        "right": { "action": "step_next" },
+        "play": { "action": "stop" }
+      }
+    },
+    {
+      "held": ["pad_1"],
+      "controls": {
+        "knob_1": { "param": "s1_cc1" },
+        "knob_2": { "param": "s1_cc2" }
+      }
+    },
+    {
+      "bank": "Globals",
+      "held": ["pad_2"],
+      "controls": {
+        "knob_1": { "param": "cc_smooth1" }
+      }
+    }
+  ]
+}

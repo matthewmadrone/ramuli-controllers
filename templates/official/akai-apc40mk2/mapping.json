@@ -1,0 +1,1347 @@
+{
+  "format": "ramuli-mapping",
+  "schemaVersion": 1,
+  "id": "akai-apc40mk2-ramuli",
+  "name": "APC40 MKII",
+  "device": "akai-apc40mk2",
+  "description": "Ramuli on the APC40 MKII. Track knobs edit 8 steps: Left / Right pick steps 1-8 / 9-16, Up / Down the set (Notes 1, Notes 2, CC 1, CC 2), Scene buttons the parameter; Shift + knob changes it on all steps. Pads: row 1 Swap, row 2 Copy, bottom row the 8 views. Track strips: Activator skip, Select play, A/B lane, Rec arm record, Clip stop clear, Solo trig / hold. Device left / right / on-off: Routes / Entropy / Matrix views. Bank left / right: previous / next Ramuli.",
+  "banks": [
+    {
+      "name": "Notes 1",
+      "slots": [
+        "route",
+        "mode",
+        "submode",
+        "note",
+        "velocity"
+      ],
+      "display": "notes"
+    },
+    {
+      "name": "Notes 2",
+      "slots": [
+        "length",
+        "ratchet",
+        "chord",
+        "entropy"
+      ],
+      "display": "notes"
+    },
+    {
+      "name": "CC 1",
+      "slots": [
+        "cc1",
+        "cc2",
+        "cc3",
+        "cc4"
+      ],
+      "display": "cc"
+    },
+    {
+      "name": "CC 2",
+      "slots": [
+        "cc5",
+        "cc6",
+        "cc7",
+        "cc8"
+      ],
+      "display": "cc"
+    }
+  ],
+  "modifiers": [
+    "shift"
+  ],
+  "pickup": "jump",
+  "leds": {
+    "on": "on",
+    "off": "off"
+  },
+  "layers": [
+    {
+      "controls": {
+        "play": {
+          "action": "play_toggle"
+        },
+        "record": {
+          "param": "record",
+          "value": 1
+        },
+        "session": {
+          "param": "sync"
+        },
+        "tempo": {
+          "param": "bpm",
+          "tick": 1
+        },
+        "device_knob_1": {
+          "param": "pattern_length"
+        },
+        "device_knob_2": {
+          "param": "swing"
+        },
+        "device_knob_3": {
+          "param": "scale_root"
+        },
+        "device_knob_4": {
+          "param": "scale"
+        },
+        "device_knob_5": {
+          "param": "matrix"
+        },
+        "crossfader": {
+          "param": "xfade",
+          "pickup": "catch"
+        },
+        "pan": {
+          "param": "play_mode",
+          "press": "set",
+          "value": 0
+        },
+        "sends": {
+          "param": "play_mode",
+          "press": "set",
+          "value": 1
+        },
+        "user": {
+          "param": "transpose"
+        },
+        "metronome": {
+          "param": "direction",
+          "press": "set",
+          "value": 0
+        },
+        "tap_tempo": {
+          "param": "direction",
+          "press": "set",
+          "value": 1
+        },
+        "nudge_minus": {
+          "param": "direction",
+          "press": "set",
+          "value": 2
+        },
+        "nudge_plus": {
+          "param": "direction",
+          "press": "set",
+          "value": 3
+        },
+        "clip_device_view": {
+          "param": "xfade_on"
+        },
+        "detail_view": {
+          "action": "swap_lanes"
+        },
+        "fader_1": {
+          "param": "cc_smooth1",
+          "pickup": "catch"
+        },
+        "fader_2": {
+          "param": "cc_smooth2",
+          "pickup": "catch"
+        },
+        "fader_3": {
+          "param": "cc_smooth3",
+          "pickup": "catch"
+        },
+        "fader_4": {
+          "param": "cc_smooth4",
+          "pickup": "catch"
+        },
+        "fader_5": {
+          "param": "cc_smooth5",
+          "pickup": "catch"
+        },
+        "fader_6": {
+          "param": "cc_smooth6",
+          "pickup": "catch"
+        },
+        "fader_7": {
+          "param": "cc_smooth7",
+          "pickup": "catch"
+        },
+        "fader_8": {
+          "param": "cc_smooth8",
+          "pickup": "catch"
+        },
+        "stop_all_clips": {
+          "action": "reset"
+        },
+        "master": {
+          "action": "snapshot"
+        },
+        "device_left": {
+          "action": "view_toggle",
+          "view": "routes"
+        },
+        "device_right": {
+          "action": "view_toggle",
+          "view": "entropy"
+        },
+        "device_onoff": {
+          "action": "view_toggle",
+          "view": "matrix"
+        },
+        "bank_left": {
+          "action": "focus_prev"
+        },
+        "bank_right": {
+          "action": "focus_next"
+        },
+        "left": {
+          "action": "step_select",
+          "step": 1
+        },
+        "right": {
+          "action": "step_select",
+          "step": 9
+        },
+        "up": {
+          "action": "bank_prev"
+        },
+        "down": {
+          "action": "bank_next"
+        },
+        "scene_1": {
+          "action": "slot_select",
+          "slot": 1,
+          "led": {
+            "on": "green",
+            "off": "off"
+          }
+        },
+        "scene_2": {
+          "action": "slot_select",
+          "slot": 2,
+          "led": {
+            "on": "green",
+            "off": "off"
+          }
+        },
+        "scene_3": {
+          "action": "slot_select",
+          "slot": 3,
+          "led": {
+            "on": "green",
+            "off": "off"
+          }
+        },
+        "scene_4": {
+          "action": "slot_select",
+          "slot": 4,
+          "led": {
+            "on": "green",
+            "off": "off"
+          }
+        },
+        "scene_5": {
+          "action": "slot_select",
+          "slot": 5,
+          "led": {
+            "on": "green",
+            "off": "off"
+          }
+        },
+        "track_knob_1": {
+          "param": "s{step}_{slot}"
+        },
+        "track_knob_2": {
+          "param": "s{step}_{slot}",
+          "stepOffset": 1
+        },
+        "track_knob_3": {
+          "param": "s{step}_{slot}",
+          "stepOffset": 2
+        },
+        "track_knob_4": {
+          "param": "s{step}_{slot}",
+          "stepOffset": 3
+        },
+        "track_knob_5": {
+          "param": "s{step}_{slot}",
+          "stepOffset": 4
+        },
+        "track_knob_6": {
+          "param": "s{step}_{slot}",
+          "stepOffset": 5
+        },
+        "track_knob_7": {
+          "param": "s{step}_{slot}",
+          "stepOffset": 6
+        },
+        "track_knob_8": {
+          "param": "s{step}_{slot}",
+          "stepOffset": 7
+        },
+        "clip_r1_c1": {
+          "action": "step_swap",
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c1": {
+          "action": "step_copy",
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c1": {
+          "action": "view_select",
+          "bank": 1,
+          "step": 1,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "clip_r1_c2": {
+          "action": "step_swap",
+          "stepOffset": 1,
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c2": {
+          "action": "step_copy",
+          "stepOffset": 1,
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c2": {
+          "action": "view_select",
+          "bank": 2,
+          "step": 1,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "clip_r1_c3": {
+          "action": "step_swap",
+          "stepOffset": 2,
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c3": {
+          "action": "step_copy",
+          "stepOffset": 2,
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c3": {
+          "action": "view_select",
+          "bank": 3,
+          "step": 1,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "clip_r1_c4": {
+          "action": "step_swap",
+          "stepOffset": 3,
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c4": {
+          "action": "step_copy",
+          "stepOffset": 3,
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c4": {
+          "action": "view_select",
+          "bank": 4,
+          "step": 1,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "clip_r1_c5": {
+          "action": "step_swap",
+          "stepOffset": 4,
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c5": {
+          "action": "step_copy",
+          "stepOffset": 4,
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c5": {
+          "action": "view_select",
+          "bank": 1,
+          "step": 9,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "clip_r1_c6": {
+          "action": "step_swap",
+          "stepOffset": 5,
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c6": {
+          "action": "step_copy",
+          "stepOffset": 5,
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c6": {
+          "action": "view_select",
+          "bank": 2,
+          "step": 9,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "clip_r1_c7": {
+          "action": "step_swap",
+          "stepOffset": 6,
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c7": {
+          "action": "step_copy",
+          "stepOffset": 6,
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c7": {
+          "action": "view_select",
+          "bank": 3,
+          "step": 9,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "clip_r1_c8": {
+          "action": "step_swap",
+          "stepOffset": 7,
+          "led": {
+            "on": "red_blink",
+            "dim": "red",
+            "off": "red_dim"
+          }
+        },
+        "clip_r2_c8": {
+          "action": "step_copy",
+          "stepOffset": 7,
+          "led": {
+            "on": "blue_blink",
+            "dim": "blue",
+            "off": "blue_dim"
+          }
+        },
+        "clip_r5_c8": {
+          "action": "view_select",
+          "bank": 4,
+          "step": 9,
+          "led": {
+            "on": "white",
+            "off": "dim"
+          }
+        },
+        "activator_1": {
+          "param": "s{step}_skip",
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_1": {
+          "action": "step_play"
+        },
+        "xfade_ab_1": {
+          "param": "s{step}_lane",
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_1": {
+          "action": "step_record"
+        },
+        "clip_stop_1": {
+          "action": "step_clear",
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_1": {
+          "param": "s{step}_gate"
+        },
+        "activator_2": {
+          "param": "s{step}_skip",
+          "stepOffset": 1,
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_2": {
+          "action": "step_play",
+          "stepOffset": 1
+        },
+        "xfade_ab_2": {
+          "param": "s{step}_lane",
+          "stepOffset": 1,
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_2": {
+          "action": "step_record",
+          "stepOffset": 1
+        },
+        "clip_stop_2": {
+          "action": "step_clear",
+          "stepOffset": 1,
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_2": {
+          "param": "s{step}_gate",
+          "stepOffset": 1
+        },
+        "activator_3": {
+          "param": "s{step}_skip",
+          "stepOffset": 2,
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_3": {
+          "action": "step_play",
+          "stepOffset": 2
+        },
+        "xfade_ab_3": {
+          "param": "s{step}_lane",
+          "stepOffset": 2,
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_3": {
+          "action": "step_record",
+          "stepOffset": 2
+        },
+        "clip_stop_3": {
+          "action": "step_clear",
+          "stepOffset": 2,
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_3": {
+          "param": "s{step}_gate",
+          "stepOffset": 2
+        },
+        "activator_4": {
+          "param": "s{step}_skip",
+          "stepOffset": 3,
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_4": {
+          "action": "step_play",
+          "stepOffset": 3
+        },
+        "xfade_ab_4": {
+          "param": "s{step}_lane",
+          "stepOffset": 3,
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_4": {
+          "action": "step_record",
+          "stepOffset": 3
+        },
+        "clip_stop_4": {
+          "action": "step_clear",
+          "stepOffset": 3,
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_4": {
+          "param": "s{step}_gate",
+          "stepOffset": 3
+        },
+        "activator_5": {
+          "param": "s{step}_skip",
+          "stepOffset": 4,
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_5": {
+          "action": "step_play",
+          "stepOffset": 4
+        },
+        "xfade_ab_5": {
+          "param": "s{step}_lane",
+          "stepOffset": 4,
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_5": {
+          "action": "step_record",
+          "stepOffset": 4
+        },
+        "clip_stop_5": {
+          "action": "step_clear",
+          "stepOffset": 4,
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_5": {
+          "param": "s{step}_gate",
+          "stepOffset": 4
+        },
+        "activator_6": {
+          "param": "s{step}_skip",
+          "stepOffset": 5,
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_6": {
+          "action": "step_play",
+          "stepOffset": 5
+        },
+        "xfade_ab_6": {
+          "param": "s{step}_lane",
+          "stepOffset": 5,
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_6": {
+          "action": "step_record",
+          "stepOffset": 5
+        },
+        "clip_stop_6": {
+          "action": "step_clear",
+          "stepOffset": 5,
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_6": {
+          "param": "s{step}_gate",
+          "stepOffset": 5
+        },
+        "activator_7": {
+          "param": "s{step}_skip",
+          "stepOffset": 6,
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_7": {
+          "action": "step_play",
+          "stepOffset": 6
+        },
+        "xfade_ab_7": {
+          "param": "s{step}_lane",
+          "stepOffset": 6,
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_7": {
+          "action": "step_record",
+          "stepOffset": 6
+        },
+        "clip_stop_7": {
+          "action": "step_clear",
+          "stepOffset": 6,
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_7": {
+          "param": "s{step}_gate",
+          "stepOffset": 6
+        },
+        "activator_8": {
+          "param": "s{step}_skip",
+          "stepOffset": 7,
+          "led": {
+            "byValue": [
+              "on",
+              "off"
+            ]
+          }
+        },
+        "track_select_8": {
+          "action": "step_play",
+          "stepOffset": 7
+        },
+        "xfade_ab_8": {
+          "param": "s{step}_lane",
+          "stepOffset": 7,
+          "press": "cycle",
+          "led": {
+            "byValue": [
+              "ab_yellow",
+              "ab_orange",
+              "off"
+            ]
+          }
+        },
+        "rec_arm_8": {
+          "action": "step_record",
+          "stepOffset": 7
+        },
+        "clip_stop_8": {
+          "action": "step_clear",
+          "stepOffset": 7,
+          "led": {
+            "on": "stop_on",
+            "dim": "stop_blink"
+          }
+        },
+        "solo_8": {
+          "param": "s{step}_gate",
+          "stepOffset": 7
+        }
+      }
+    },
+    {
+      "held": [
+        "shift"
+      ],
+      "controls": {
+        "tempo": {
+          "param": "bpm",
+          "tick": 0.1
+        },
+        "track_knob_1": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        },
+        "track_knob_2": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        },
+        "track_knob_3": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        },
+        "track_knob_4": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        },
+        "track_knob_5": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        },
+        "track_knob_6": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        },
+        "track_knob_7": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        },
+        "track_knob_8": {
+          "param": "s{step}_{slot}",
+          "allSteps": true
+        }
+      }
+    },
+    {
+      "view": "entropy",
+      "controls": {
+        "clip_r1_c1": {
+          "param": "entropy_note",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        },
+        "clip_r1_c2": {
+          "param": "entropy_velocity",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        },
+        "clip_r1_c3": {
+          "param": "entropy_length",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        },
+        "clip_r1_c4": {
+          "param": "entropy_ratchet",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        },
+        "clip_r1_c5": {
+          "param": "entropy_chord",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        },
+        "clip_r1_c6": {
+          "param": "entropy_mode",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        },
+        "clip_r1_c7": {
+          "param": "entropy_route",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        },
+        "clip_r1_c8": {
+          "param": "entropy_cc",
+          "led": {
+            "on": "rose",
+            "off": "rose_dim"
+          }
+        }
+      }
+    },
+    {
+      "view": "matrix",
+      "controls": {
+        "clip_r1_c1": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 1,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r1_c2": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 2,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r1_c3": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 3,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r1_c4": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 4,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r1_c5": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 5,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r1_c6": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 6,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r1_c7": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 7,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r1_c8": {
+          "action": "matrix_cell",
+          "row": 1,
+          "col": 8,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c1": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 1,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c2": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 2,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c3": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 3,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c4": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 4,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c5": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 5,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c6": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 6,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c7": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 7,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r2_c8": {
+          "action": "matrix_cell",
+          "row": 2,
+          "col": 8,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c1": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 1,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c2": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 2,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c3": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 3,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c4": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 4,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c5": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 5,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c6": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 6,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c7": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 7,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r3_c8": {
+          "action": "matrix_cell",
+          "row": 3,
+          "col": 8,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c1": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 1,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c2": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 2,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c3": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 3,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c4": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 4,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c5": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 5,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c6": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 6,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c7": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 7,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r4_c8": {
+          "action": "matrix_cell",
+          "row": 4,
+          "col": 8,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c1": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 1,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c2": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 2,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c3": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 3,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c4": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 4,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c5": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 5,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c6": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 6,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c7": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 7,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "clip_r5_c8": {
+          "action": "matrix_cell",
+          "row": 5,
+          "col": 8,
+          "led": {
+            "on": "chartreuse",
+            "off": "dim",
+            "dim": "off"
+          }
+        },
+        "up": {
+          "action": "matrix_scroll",
+          "direction": "up"
+        },
+        "down": {
+          "action": "matrix_scroll",
+          "direction": "down"
+        },
+        "left": {
+          "action": "matrix_scroll",
+          "direction": "left"
+        },
+        "right": {
+          "action": "matrix_scroll",
+          "direction": "right"
+        }
+      }
+    }
+  ]
+}
