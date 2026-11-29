@@ -31,7 +31,7 @@ Schema version **1**. Every host parameter can be a `param` target. Button `"pre
 | `skip` | Step 1 Skip | 0 off, 1 on | 0 |
 | `lane` | Step 1 Lane | 0 A, 1 B, 2 Both | 0 |
 
-Notes use MIDI numbers with C3 = 60 (Ableton). CC rows: -1 = Off. Route: slot number in the project's route list (0 = None); controllers move over the routes that exist.
+Notes use MIDI numbers with C3 = 60 (Ableton). CC rows: -1 = Off. Route: slot number in the project's route list (0 = None); a controller's Route knob moves over None and the routes the project has.
 
 ## Global parameters
 

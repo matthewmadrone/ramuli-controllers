@@ -59,7 +59,8 @@ def render():
         if p:
             lines.append(f"| `{name}` | {p['name']} | {values(p)} | {num(p['default'])} |")
     lines += ["", "Notes use MIDI numbers with C3 = 60 (Ableton). CC rows: -1 = Off. Route: slot number in the "
-              "project's route list (0 = None); controllers move over the routes that exist."]
+              "project's route list (0 = None); a controller's Route knob moves over None and the routes the "
+              "project has."]
     lines += ["", "## Global parameters", "", "| ID | Name | Values | Default |", "|---|---|---|---|"]
     for p in globals_:
         lines.append(f"| `{p['id']}` | {p['name']} | {values(p)} | {num(p['default'])} |")

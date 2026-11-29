@@ -164,7 +164,9 @@ Colours are velocities (0–127) or names from the device's `colors`.
 - **byValue** — params: one colour per option (index = plain value), e.g. lane A / B / AB.
 
 Knob and fader LEDs (rings) always show the parameter's value. While a knob is being turned (and
-300 ms after) Ramuli doesn't echo its value back, then sends it once.
+200 ms after) Ramuli doesn't echo its value back; then, if the knob's own position already gives the
+parameter's value, that position is sent back (the ring updates, the knob isn't moved); otherwise the
+parameter's value is sent and sets the knob.
 
 ---
 
