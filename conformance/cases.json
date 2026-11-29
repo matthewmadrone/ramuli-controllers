@@ -3060,6 +3060,58 @@
         }
       ],
       "error": "layers[0].controls.knob_1.stepOffset: only for params with \"{step}\""
+    },
+    {
+      "name": "device: initReply",
+      "device": [
+        {
+          "set": [
+            "initReply"
+          ],
+          "value": "F0 47 7F 29 61"
+        }
+      ],
+      "mapping": [],
+      "error": null
+    },
+    {
+      "name": "device: initReply not SysEx",
+      "device": [
+        {
+          "set": [
+            "initReply"
+          ],
+          "value": "47 7F 29 61"
+        }
+      ],
+      "mapping": [],
+      "error": "initReply: must be the start of a SysEx: F0 and at least one data byte"
+    },
+    {
+      "name": "device: initReply bad byte",
+      "device": [
+        {
+          "set": [
+            "initReply"
+          ],
+          "value": "F0 47 GG"
+        }
+      ],
+      "mapping": [],
+      "error": "initReply: \"GG\" isn't a hex byte (write e.g. \"F0 47 7F 29 61\")"
+    },
+    {
+      "name": "device: initReply data byte",
+      "device": [
+        {
+          "set": [
+            "initReply"
+          ],
+          "value": "F0 47 80"
+        }
+      ],
+      "mapping": [],
+      "error": "initReply: data bytes must be 00 to 7F"
     }
   ]
 }

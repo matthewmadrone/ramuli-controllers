@@ -56,6 +56,11 @@ are in [reference.md](reference.md).
 - **`init` / `exit`**: messages sent when Ramuli connects / lets go: SysEx (`"F0 … F7"`) or single
   short messages (`"B0 38 02"`), as hex bytes separated by spaces or commas. Use them to switch the
   device into a mode where the computer controls its LEDs, and back.
+- **`initReply`** (optional): the start of the SysEx the device sends back when it's set up
+  (`"F0 47 7F 29 61"` on the APC40 MKII), F0 plus up to 15 bytes. If it arrives when Ramuli didn't
+  just send `init`, another program (such as Live's control surface script) set the device up and
+  probably cleared its LEDs: Ramuli sends `init` again and redraws every LED. Without it, the user
+  can click **Reconnect** in the Controller panel.
 
 ---
 
@@ -190,7 +195,9 @@ parameter's value is sent and sets the knob.
   shows the folder. Captures go to `Controllers/Captures/`.
 - In Ramuli: **Controller… → TEMPLATE**. Problems are listed under FILES WITH PROBLEMS with the same
   messages `tools/validate.py` prints.
-- In Live: set the controller's Control Surface to **None** and its track input **off**.
+- In Live: set the controller's Control Surface to **None** (leave that row's Input and Output on the
+  controller, or Live forgets the row and picks the controller again at its next launch) and its
+  track input **off**.
 
 ## Compatibility
 

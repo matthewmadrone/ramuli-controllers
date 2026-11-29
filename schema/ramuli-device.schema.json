@@ -99,6 +99,11 @@
       "items": {
         "$ref": "#/$defs/sysex"
       }
+    },
+    "initReply": {
+      "description": "The start of the SysEx the device answers its init with (hex, e.g. \"F0 47 7F 29 61\"). When it arrives and Ramuli didn't just send init, another program set the device up: Ramuli sends init again and redraws its LEDs.",
+      "type": "string",
+      "pattern": "^\\s*[fF]0([ ,]+[0-7][0-9a-fA-F]){1,15}\\s*$"
     }
   },
   "$defs": {

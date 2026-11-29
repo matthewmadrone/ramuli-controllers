@@ -36,7 +36,9 @@ Ask which controller it is (make and model). Then, in this order:
   "relative" or the capture shows only small values around 1 / 127, it's an encoder.
 - Add `led` to every control that has a light or ring. Copy the colour table you need into
   `colors` with readable names (`green`, `red_blink` with its `channel`).
-- Put mode-switching SysEx (and its reverse) in `init` / `exit`.
+- Put mode-switching SysEx (and its reverse) in `init` / `exit`. If the document says the device
+  answers that SysEx with a reply, put the reply's first bytes in `initReply` (Ramuli then takes the
+  device back when another program sets it up).
 - Use an id like `"id": "novation-launch-control-xl"` (maker + model) and the same for the mapping
   with a suffix (`"novation-launch-control-xl-steps"`).
 
@@ -75,7 +77,8 @@ Tell the user to:
 1. Put both files in `~/Library/Application Support/Ramuli/Controllers/` (a subfolder is fine), or
    use **Controller… → Import…** in Ramuli.
 2. In Live: Preferences → Link, Tempo & MIDI → set the controller's **Control Surface** to
-   **None** and its **Track** input off.
+   **None** (leaving that row's Input and Output on the controller, so Live remembers it) and its
+   **Track** input off.
 3. In Ramuli: **Controller… → TEMPLATE** → the new template. The status turns mint when connected.
 4. Try each control; tell you what's wrong. Files reload automatically when they change, so you can
    adjust and they can retry at once. Problems Ramuli finds are listed in the Controller panel.

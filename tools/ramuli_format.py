@@ -171,7 +171,7 @@ def parse_device(o):
     """Checks a device profile (parsed JSON). Returns {"id", "controls": [{id, kind, input}], "colors"}."""
     obj(o, "")
     allow_keys(o, "", ["format", "schemaVersion", "id", "name", "description", "author", "ports", "controls",
-                       "colors", "init", "exit"])
+                       "colors", "init", "exit", "initReply"])
     header(o, DEVICE_FORMAT)
     device = {"id": metadata(o), "controls": [], "colors": {}}
 
@@ -229,6 +229,18 @@ def parse_device(o):
         if key in o:
             for i, m in enumerate(arr(o[key], key)):
                 midi_bytes(m, index(key, i))
+    if "initReply" in o:
+        data = []
+        for t in [t for t in re.split(r"[ ,]", text(o["initReply"], "initReply")) if t != ""]:
+            if len(t) > 2 or not all(c in "0123456789abcdefABCDEF" for c in t):
+                fail("initReply", f'{q(t)} isn\'t a hex byte (write e.g. "F0 47 7F 29 61")')
+            data.append(int(t, 16))
+        if len(data) < 2 or data[0] != 0xF0:
+            fail("initReply", "must be the start of a SysEx: F0 and at least one data byte")
+        if len(data) > 16:
+            fail("initReply", "at most 16 bytes")
+        if any(b > 0x7F for b in data[1:]):
+            fail("initReply", "data bytes must be 00 to 7F")
     return device
 
 
