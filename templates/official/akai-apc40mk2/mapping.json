@@ -103,6 +103,9 @@
         "device_knob_5": {
           "param": "matrix"
         },
+        "device_knob_6": {
+          "param": "xfade_curve"
+        },
         "crossfader": {
           "param": "xfade",
           "pickup": "catch"
