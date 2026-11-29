@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "id": "akai-apc40mk2",
   "name": "Akai APC40 MKII",
-  "description": "Akai APC40 MKII in Alternate Ableton Live mode (Mode 2: every button momentary, every LED and knob value set by Ramuli). From the APC40 Mk2 Communications Protocol v1.2. Clip pads: row 1 = top.",
+  "description": "Akai APC40 MKII in Ableton Live mode (Mode 1: every button momentary, every button LED set by Ramuli; the APC moves its own knob rings as you turn and takes knob values from Ramuli). From the APC40 Mk2 Communications Protocol v1.2. Clip pads: row 1 = top.",
   "ports": [
     "APC40 mkII",
     "APC40 MKII",
@@ -955,7 +955,7 @@
     }
   },
   "init": [
-    "F0 47 7F 29 60 00 04 42 00 01 00 F7",
+    "F0 47 7F 29 60 00 04 41 00 01 00 F7",
     "B0 38 02",
     "B0 39 02",
     "B0 3A 02",

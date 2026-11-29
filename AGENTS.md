@@ -18,7 +18,9 @@ Ask which controller it is (make and model). Then, in this order:
    (e.g. "<model> MIDI implementation", "communications protocol"). It gives note / CC numbers,
    channels, LED velocities / colours, and any SysEx that switches the device into a mode where the
    computer controls the LEDs. Prefer the mode where **every button just reports presses and the
-   host lights everything** (the APC40 MKII's "Mode 2" is an example).
+   host lights the buttons** (the APC40 MKII's "Ableton Live mode" is an example). If the device can
+   also move its own knob rings while still taking values from the host, prefer that: the rings
+   follow the knob instantly.
 3. **Capture in Ramuli** when there's no document, or to check one: ask the user to open
    **Controller… → choose the controller under MIDI IN → Capture**, touch every knob, fader and
    button once, then **Stop & save**. A draft device file appears in

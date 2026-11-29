@@ -1,7 +1,8 @@
 # Akai APC40 MKII
 
-Built into Ramuli as **APC40 MKII**. Ramuli switches the APC40 to Alternate Ableton Live mode
-(Mode 2: every button momentary, every LED and knob value set by Ramuli) and back to Generic mode
+Built into Ramuli as **APC40 MKII**. Ramuli switches the APC40 to Ableton Live mode (Mode 1:
+every button momentary, every button LED set by Ramuli; the APC moves its own knob rings as you
+turn and takes knob values from Ramuli) and back to Generic mode
 when it lets go. In Live, set its Control Surface to **None**.
 
 **Editing steps** — the eight track knobs edit eight steps, one parameter at a time, and jump to the
