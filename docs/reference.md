@@ -66,6 +66,7 @@ Notes use MIDI numbers with C3 = 60 (Ableton). CC rows: -1 = Off. Route: slot nu
 | `cc_smooth8` | CC Smooth 8 | 0 … 100 | 0 |
 | `entropy_cc` | Entropy CC | 0 off, 1 on | 1 |
 | `matrix` | Matrix | 0 … 16 | 0 |
+| `xfade_curve` | Crossfader Curve | 0 Linear, 1 Soft, 2 Wide, 3 Wider, 4 Full | 0 |
 
 ## Names
 

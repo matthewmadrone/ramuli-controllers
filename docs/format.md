@@ -145,6 +145,10 @@ are in [reference.md](reference.md).
 
 Without `step`, step actions use the selected step + `stepOffset`.
 
+`step_record` also takes `"allSteps": true`: the press starts recording on **all 16 steps**, or, if
+any step is already recording, stops them all (a Shift layer for "record everything"). `step` /
+`stepOffset` then only choose which step's recording state the button's LED shows.
+
 ### LEDs
 
 The mapping's `leds` sets the default button colours; a binding's `led` overrides them:

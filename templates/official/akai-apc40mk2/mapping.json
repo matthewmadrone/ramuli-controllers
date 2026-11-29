@@ -858,6 +858,45 @@
         "track_knob_8": {
           "param": "s{step}_{slot}",
           "allSteps": true
+        },
+        "rec_arm_1": {
+          "action": "step_record",
+          "allSteps": true
+        },
+        "rec_arm_2": {
+          "action": "step_record",
+          "stepOffset": 1,
+          "allSteps": true
+        },
+        "rec_arm_3": {
+          "action": "step_record",
+          "stepOffset": 2,
+          "allSteps": true
+        },
+        "rec_arm_4": {
+          "action": "step_record",
+          "stepOffset": 3,
+          "allSteps": true
+        },
+        "rec_arm_5": {
+          "action": "step_record",
+          "stepOffset": 4,
+          "allSteps": true
+        },
+        "rec_arm_6": {
+          "action": "step_record",
+          "stepOffset": 5,
+          "allSteps": true
+        },
+        "rec_arm_7": {
+          "action": "step_record",
+          "stepOffset": 6,
+          "allSteps": true
+        },
+        "rec_arm_8": {
+          "action": "step_record",
+          "stepOffset": 7,
+          "allSteps": true
         }
       }
     },

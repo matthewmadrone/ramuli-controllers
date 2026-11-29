@@ -403,6 +403,10 @@
             "left",
             "right"
           ]
+        },
+        "allSteps": {
+          "description": "step_record: start recording on all 16 steps, or stop them all if any is recording.",
+          "type": "boolean"
         }
       },
       "allOf": [
@@ -662,6 +666,22 @@
               "row": false,
               "col": false,
               "direction": false
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "action": {
+                  "const": "step_record"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "allSteps": false
             }
           }
         }

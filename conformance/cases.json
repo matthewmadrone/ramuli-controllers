@@ -1994,6 +1994,64 @@
       "error": "layers[0].controls.knob_1.allSteps: needs a param with \"{step}\""
     },
     {
+      "name": "action: step_record allSteps",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_record",
+            "stepOffset": 2,
+            "allSteps": true
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action: allSteps on another action",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_clear",
+            "allSteps": true
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.allSteps: not used by \"step_clear\""
+    },
+    {
+      "name": "action: allSteps not a boolean",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_record",
+            "allSteps": "yes"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.allSteps: must be true or false"
+    },
+    {
       "name": "param: allSteps not a boolean",
       "device": [],
       "mapping": [

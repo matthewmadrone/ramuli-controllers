@@ -354,7 +354,7 @@ class MappingContext:
                     self.pickup(o["pickup"], join(path, "pickup"))
             return
 
-        allow_keys(o, path, ["action", "bank", "step", "stepOffset", "instance", "slot", "view", "row", "col",
+        allow_keys(o, path, ["action", "bank", "step", "stepOffset", "instance", "slot", "view", "row", "col", "allSteps",
                              "direction", "led"])
         if kind != "button":
             fail(join(path, "action"), "actions need a button")
@@ -379,6 +379,11 @@ class MappingContext:
                 fail(path, f"{q(name)} needs {q(k)}")
         if "step" in o and "stepOffset" in o:
             fail(path, 'use "step" or "stepOffset", not both')
+        if "allSteps" in o:
+            if name != "step_record":
+                fail(join(path, "allSteps"), f"not used by {q(name)}")
+            if not isinstance(o["allSteps"], bool):
+                fail(join(path, "allSteps"), "must be true or false")
 
         steps = LIMITS["steps"]
         if "bank" in o:

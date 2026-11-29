@@ -4299,6 +4299,22 @@
       "max": 16.0,
       "default": 0.0,
       "versionHint": 13
+    },
+    {
+      "id": "xfade_curve",
+      "name": "Crossfader Curve",
+      "type": "choice",
+      "choices": [
+        "Linear",
+        "Soft",
+        "Wide",
+        "Wider",
+        "Full"
+      ],
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 14
     }
   ]
 }
