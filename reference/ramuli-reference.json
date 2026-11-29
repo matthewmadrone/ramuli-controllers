@@ -36,7 +36,9 @@
     "step_swap",
     "step_copy",
     "matrix_cell",
-    "matrix_scroll"
+    "matrix_scroll",
+    "group_toggle",
+    "step_activate"
   ],
   "views": [
     "routes",

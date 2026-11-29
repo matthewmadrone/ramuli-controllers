@@ -70,7 +70,7 @@ Notes use MIDI numbers with C3 = 60 (Ableton). CC rows: -1 = Off. Route: slot nu
 
 ## Names
 
-- **Actions:** `bank_next`, `bank_prev`, `bank_select`, `step_select`, `step_next`, `step_prev`, `play`, `stop`, `play_toggle`, `step_play`, `step_clear`, `focus_instance`, `slot_select`, `view_toggle`, `view_select`, `swap_lanes`, `snapshot`, `reset`, `step_record`, `focus_next`, `focus_prev`, `step_swap`, `step_copy`, `matrix_cell`, `matrix_scroll`
+- **Actions:** `bank_next`, `bank_prev`, `bank_select`, `step_select`, `step_next`, `step_prev`, `play`, `stop`, `play_toggle`, `step_play`, `step_clear`, `focus_instance`, `slot_select`, `view_toggle`, `view_select`, `swap_lanes`, `snapshot`, `reset`, `step_record`, `focus_next`, `focus_prev`, `step_swap`, `step_copy`, `matrix_cell`, `matrix_scroll`, `group_toggle`, `step_activate`
 - **Views:** `routes`, `entropy`, `matrix`
 - **Matrix scroll directions:** `up`, `down`, `left`, `right`
 

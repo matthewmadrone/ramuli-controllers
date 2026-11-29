@@ -1991,7 +1991,7 @@
           }
         }
       ],
-      "error": "layers[0].controls.knob_1.allSteps: needs a param with \"{step}\""
+      "error": "layers[0].controls.knob_1.allSteps: needs a param with \"{step}\" or \"{active}\""
     },
     {
       "name": "action: step_record allSteps",
@@ -2791,6 +2791,275 @@
         }
       ],
       "error": "layers[0].controls.pad_3.colour: unknown key"
+    },
+    {
+      "name": "mapping: bank groups",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "group": "normal"
+            },
+            {
+              "name": "Globals",
+              "group": "track"
+            }
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "mapping: bank group with a bad name",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "group": "Track"
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": "banks[0].group: \"Track\" may only use a-z, 0-9, _"
+    },
+    {
+      "name": "action: group_toggle",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "group": "normal"
+            },
+            {
+              "name": "Globals",
+              "group": "track"
+            }
+          ]
+        },
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "group_toggle",
+            "group": "track"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action: group_toggle unknown group",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "group": "normal"
+            },
+            {
+              "name": "Globals",
+              "group": "track"
+            }
+          ]
+        },
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "group_toggle",
+            "group": "other"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.group: no bank has group \"other\""
+    },
+    {
+      "name": "action: group_toggle without group",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "group": "normal"
+            },
+            {
+              "name": "Globals",
+              "group": "track"
+            }
+          ]
+        },
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "group_toggle"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3: \"group_toggle\" needs \"group\""
+    },
+    {
+      "name": "action: group on another action",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "group": "normal"
+            },
+            {
+              "name": "Globals",
+              "group": "track"
+            }
+          ]
+        },
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "play",
+            "group": "track"
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.group: not used by \"play\""
+    },
+    {
+      "name": "action: step_activate",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "step_activate",
+            "stepOffset": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "param: {active}",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{active}_note"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "param: {active} allSteps",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{active}_note",
+            "allSteps": true
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "param: {active} with {step}",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{active}_cc{step}"
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.param: use \"{step}\" or \"{active}\", not both"
+    },
+    {
+      "name": "param: stepOffset on {active}",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "knob_1"
+          ],
+          "value": {
+            "param": "s{active}_note",
+            "stepOffset": 1
+          }
+        }
+      ],
+      "error": "layers[0].controls.knob_1.stepOffset: only for params with \"{step}\""
     }
   ]
 }

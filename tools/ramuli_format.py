@@ -27,6 +27,7 @@ DEVICE_FORMAT = "ramuli-device"
 MAPPING_FORMAT = "ramuli-mapping"
 STEP = "{step}"
 SLOT = "{slot}"
+ACTIVE = "{active}"
 
 
 class LoadError(Exception):
@@ -267,7 +268,7 @@ class MappingContext:
         if self.param_ids is None:
             return
         for slot in slots:
-            probe = ident.replace(SLOT, slot).replace(STEP, "1")
+            probe = ident.replace(SLOT, slot).replace(STEP, "1").replace(ACTIVE, "1")
             if probe not in self.param_ids:
                 fail(path, f"no parameter {q(probe)} (slot {q(slot)})" if uses_slot else f"no parameter {q(ident)}")
 
@@ -307,6 +308,9 @@ class MappingContext:
             allow_keys(o, path, ["param", "stepOffset", "press", "value", "pickup", "led", "allSteps", "tick"])
             param = text(o["param"], join(path, "param"))
             stepped = STEP in param
+            active = ACTIVE in param
+            if stepped and active:
+                fail(join(path, "param"), 'use "{step}" or "{active}", not both')
             if "stepOffset" in o:
                 if not stepped:
                     fail(join(path, "stepOffset"), 'only for params with "{step}"')
@@ -339,8 +343,8 @@ class MappingContext:
                         fail(join(path, "allSteps"), "only for knobs and faders")
                     if not isinstance(o["allSteps"], bool):
                         fail(join(path, "allSteps"), "must be true or false")
-                    if o["allSteps"] and not stepped:
-                        fail(join(path, "allSteps"), 'needs a param with "{step}"')
+                    if o["allSteps"] and not stepped and not active:
+                        fail(join(path, "allSteps"), 'needs a param with "{step}" or "{active}"')
                 if "tick" in o:
                     if kind != "encoder":
                         fail(join(path, "tick"), "only for encoders")
@@ -355,7 +359,7 @@ class MappingContext:
             return
 
         allow_keys(o, path, ["action", "bank", "step", "stepOffset", "instance", "slot", "view", "row", "col", "allSteps",
-                             "direction", "led"])
+                             "direction", "led", "group"])
         if kind != "button":
             fail(join(path, "action"), "actions need a button")
         name = text(o["action"], join(path, "action"))
@@ -367,11 +371,11 @@ class MappingContext:
         required = {
             "bank_select": ["bank"], "step_select": ["step"], "focus_instance": ["instance"],
             "slot_select": ["slot"], "view_toggle": ["view"], "view_select": ["bank", "step"],
-            "matrix_cell": ["row", "col"], "matrix_scroll": ["direction"],
+            "matrix_cell": ["row", "col"], "matrix_scroll": ["direction"], "group_toggle": ["group"],
         }.get(name, [])
         allowed = required if required else (
-            ["step", "stepOffset"] if name in ("step_play", "step_clear", "step_record", "step_swap", "step_copy") else [])
-        for k in ("bank", "step", "stepOffset", "instance", "slot", "view", "row", "col", "direction"):
+            ["step", "stepOffset"] if name in ("step_play", "step_clear", "step_record", "step_swap", "step_copy", "step_activate") else [])
+        for k in ("bank", "step", "stepOffset", "instance", "slot", "view", "row", "col", "direction", "group"):
             if k in o and k not in allowed:
                 fail(join(path, k), f"not used by {q(name)}")
         for k in required:
@@ -402,6 +406,10 @@ class MappingContext:
             int_in(o["col"], join(path, "col"), 1, LIMITS["matrixWindowCols"])
         if "direction" in o and as_string(o["direction"]) not in DIRECTIONS:
             fail(join(path, "direction"), 'must be "up", "down", "left" or "right"')
+        if "group" in o:
+            group = as_string(o["group"])
+            if not group or not any(b.get("group") == group for b in self.banks):
+                fail(join(path, "group"), f"no bank has group {q(group)}")
         if "stepOffset" in o:
             int_in(o["stepOffset"], join(path, "stepOffset"), -(steps - 1), steps - 1)
 
@@ -429,7 +437,7 @@ def parse_mapping(o, device, param_ids=PARAMETER_IDS):
             bp = index("banks", i)
             bank = {"name": "", "slots": []}
             if isinstance(b, dict):
-                allow_keys(b, bp, ["name", "slots", "display"])
+                allow_keys(b, bp, ["name", "slots", "display", "group"])
                 bank["name"] = text(b.get("name"), join(bp, "name"))
                 if "slots" in b:
                     slots = arr(b["slots"], join(bp, "slots"))
@@ -441,6 +449,10 @@ def parse_mapping(o, device, param_ids=PARAMETER_IDS):
                         bank["slots"].append(slot)
                 if "display" in b and as_string(b["display"]) not in ("notes", "cc"):
                     fail(join(bp, "display"), 'must be "notes" or "cc"')
+                if "group" in b:
+                    group = text(b["group"], join(bp, "group"))
+                    check_id(group, join(bp, "group"), False)
+                    bank["group"] = group
             else:
                 bank["name"] = text(b, bp)
             if any(other["name"] == bank["name"] for other in ctx.banks):

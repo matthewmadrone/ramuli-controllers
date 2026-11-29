@@ -78,6 +78,11 @@
                   "notes",
                   "cc"
                 ]
+              },
+              "group": {
+                "description": "Bank group: bank_next / bank_prev stay inside it; group_toggle switches groups. Default: one shared group.",
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
               }
             }
           }
@@ -242,7 +247,7 @@
       ],
       "properties": {
         "param": {
-          "description": "Host parameter ID; \"{step}\" = selected step + stepOffset.",
+          "description": "Host parameter ID; \"{step}\" = selected step + stepOffset; \"{active}\" = the active step (step_activate); \"{slot}\" = the bank's selected slot.",
           "type": "string",
           "minLength": 1
         },
@@ -272,7 +277,7 @@
           "description": "Buttons only: lit while the parameter is on (>= half) or at its \"set\" value."
         },
         "allSteps": {
-          "description": "Knobs and faders on a \"{step}\" param: the movement is added to that parameter on all 16 steps.",
+          "description": "Knobs and faders on a \"{step}\" or \"{active}\" param: the movement is added to that parameter on all 16 steps.",
           "type": "boolean"
         },
         "tick": {
@@ -356,7 +361,9 @@
             "step_swap",
             "step_copy",
             "matrix_cell",
-            "matrix_scroll"
+            "matrix_scroll",
+            "group_toggle",
+            "step_activate"
           ]
         },
         "bank": {
@@ -407,6 +414,11 @@
         "allSteps": {
           "description": "step_record: start recording on all 16 steps, or stop them all if any is recording.",
           "type": "boolean"
+        },
+        "group": {
+          "description": "group_toggle: a bank group name.",
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
         }
       },
       "allOf": [
@@ -430,7 +442,8 @@
               "view": false,
               "row": false,
               "col": false,
-              "direction": false
+              "direction": false,
+              "group": false
             }
           }
         },
@@ -454,7 +467,8 @@
               "view": false,
               "row": false,
               "col": false,
-              "direction": false
+              "direction": false,
+              "group": false
             }
           }
         },
@@ -478,7 +492,8 @@
               "view": false,
               "row": false,
               "col": false,
-              "direction": false
+              "direction": false,
+              "group": false
             }
           }
         },
@@ -502,7 +517,8 @@
               "view": false,
               "row": false,
               "col": false,
-              "direction": false
+              "direction": false,
+              "group": false
             }
           }
         },
@@ -526,7 +542,8 @@
               "slot": false,
               "row": false,
               "col": false,
-              "direction": false
+              "direction": false,
+              "group": false
             }
           }
         },
@@ -550,7 +567,8 @@
               "view": false,
               "row": false,
               "col": false,
-              "direction": false
+              "direction": false,
+              "group": false
             }
           }
         },
@@ -574,7 +592,8 @@
               "instance": false,
               "slot": false,
               "view": false,
-              "direction": false
+              "direction": false,
+              "group": false
             }
           }
         },
@@ -598,7 +617,8 @@
               "slot": false,
               "view": false,
               "row": false,
-              "col": false
+              "col": false,
+              "group": false
             }
           }
         },
@@ -611,7 +631,8 @@
                   "step_clear",
                   "step_record",
                   "step_swap",
-                  "step_copy"
+                  "step_copy",
+                  "step_activate"
                 ]
               }
             }
@@ -624,7 +645,8 @@
               "view": false,
               "row": false,
               "col": false,
-              "direction": false
+              "direction": false,
+              "group": false
             },
             "not": {
               "required": [
@@ -656,6 +678,32 @@
             }
           },
           "then": {
+            "properties": {
+              "bank": false,
+              "step": false,
+              "stepOffset": false,
+              "instance": false,
+              "slot": false,
+              "view": false,
+              "row": false,
+              "col": false,
+              "direction": false,
+              "group": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "group_toggle"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "group"
+            ],
             "properties": {
               "bank": false,
               "step": false,

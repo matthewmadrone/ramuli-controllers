@@ -85,6 +85,9 @@ are in [reference.md](reference.md).
   - `slots`: what `{slot}` means in this bank; `slot_select` picks one (each bank remembers its
     choice). Typically step parameter names, so one set of knobs can edit Note, then Velocity…
   - `display`: `notes` / `cc` — Ramuli's window switches to that view when this bank is selected.
+  - `group` (`a-z`, `0-9`, `_`): banks in a group form a **mode**. `bank_next` / `bank_prev` stay
+    inside the current bank's group, and `group_toggle` switches groups (each group remembers its
+    last bank). Banks without a group share the default one.
 - **`modifiers`**: buttons that act as modifiers while held (Shift…), in priority order.
 - **`modifierRule`**: which held modifiers pick the layer — `last-wins` (default; the latest
   pressed), `priority` (the first held in `modifiers`), `chord` (all of them together; needed for
@@ -109,9 +112,12 @@ are in [reference.md](reference.md).
   - `{step}` = the **selected step** (`step_select`, `step_next`…) + `stepOffset` (−15…15).
     Eight knobs with offsets 0–7 edit a page of 8 steps; selecting step 9 moves them to 9–16.
   - `{slot}` = the bank's selected slot (`"s{step}_{slot}"`).
+  - `{active}` = the **active step** (`step_activate`): one step's parameters on several knobs
+    (`"s{active}_note"`, `"s{active}_velocity"`…). It can't be combined with `{step}`, and takes no
+    `stepOffset`.
 - **Knobs / faders**: `pickup` (default from the mapping's `pickup`): `catch` (nothing happens until
   the knob reaches the value; best for faders), `jump` (takes over at once; best for knobs whose
-  position Ramuli can set), `relative` (adds the movement). `allSteps: true` (with `{step}`): the
+  position Ramuli can set), `relative` (adds the movement). `allSteps: true` (with `{step}` or `{active}`): the
   movement is added on **all 16 steps** (a Shift layer for "change every step").
 - **Encoders**: `tick` = plain units per tick (`"tick": 1` on `bpm` = 1 BPM; default one option, or
   1/127 of the range).
@@ -142,6 +148,8 @@ are in [reference.md](reference.md).
 | `focus_next`, `focus_prev` | — | Next / previous Ramuli |
 | `matrix_cell` | `row` (1–5), `col` (1–8) | Toggle a cell of the matrix window (col = after step, row = next step) |
 | `matrix_scroll` | `direction` (`up`/`down`/`left`/`right`) | Move the matrix window |
+| `group_toggle` | `group` | Go to that bank group (its last bank); pressed again, back to the group you came from |
+| `step_activate` | `step` or `stepOffset` | The step `{active}` follows. Kept relative to the selected step, so after a page change the same button stays active |
 
 Without `step`, step actions use the selected step + `stepOffset`.
 
@@ -161,7 +169,8 @@ Colours are velocities (0–127) or names from the device's `colors`.
 
 - **on / off** — params: on when not at the minimum (or at the `set` value); actions: the selected
   bank / step / slot / view, playing, the playhead on a `step_play` step, a recorded `step_clear`
-  step, a recording `step_record` step, the focused instance, an armed `step_swap` / `step_copy`
+  step, a recording `step_record` step, the focused instance, the group of a `group_toggle`, the active
+  `step_activate` step, an armed `step_swap` / `step_copy`
   step, a lit matrix cell.
 - **dim** — a third state: a `step_clear` step that is recording, the other steps while a
   `step_swap` / `step_copy` is armed, matrix cells beyond the pattern Length.
