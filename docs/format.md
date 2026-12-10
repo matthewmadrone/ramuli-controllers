@@ -89,7 +89,8 @@ are in [reference.md](reference.md).
   `{ "name": "Notes 1", "slots": ["route", "mode", "note"], "display": "notes" }`.
   - `slots`: what `{slot}` means in this bank; `slot_select` picks one (each bank remembers its
     choice). Typically step parameter names, so one set of knobs can edit Note, then Velocity…
-  - `display`: `notes` / `cc` — Ramuli's window switches to that view when this bank is selected.
+  - `display`: `notes` / `route` / `cc` — Ramuli's window switches to that view (Notes | Route | CC)
+    when this bank is selected. `route` needs Ramuli 0.2.0.
   - `group` (`a-z`, `0-9`, `_`): banks in a group form a **mode**. `bank_next` / `bank_prev` stay
     inside the current bank's group, and `group_toggle` switches groups (each group remembers its
     last bank). Banks without a group share the default one.

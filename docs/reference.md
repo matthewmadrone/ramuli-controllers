@@ -29,6 +29,7 @@ Schema version **1**. Every host parameter can be a `param` target. Button `"pre
 | `cc7` | Step 1 CC 7 | -1 … 127 | -1 |
 | `cc8` | Step 1 CC 8 | -1 … 127 | -1 |
 | `inversion` | Step 1 Inversion | -4 … 4 | 0 |
+| `arp` | Step 1 Arp | 0 Off, 1 Up, 2 Down, 3 Up-Down, 4 Down-Up, 5 Converge, 6 Diverge, 7 Thumb, 8 Pinky, 9 Up 2 Oct, 10 Down 2 Oct, 11 Random | 0 |
 | `skip` | Step 1 Skip | 0 off, 1 on | 0 |
 | `lane` | Step 1 Lane | 0 A, 1 B, 2 Both | 0 |
 

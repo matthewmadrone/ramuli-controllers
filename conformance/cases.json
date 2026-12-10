@@ -1167,6 +1167,25 @@
       "error": "banks[0].slots: must list 1 to 16 slots"
     },
     {
+      "name": "mapping: display route",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "banks"
+          ],
+          "value": [
+            {
+              "name": "Notes",
+              "display": "route"
+            },
+            "Globals"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
       "name": "mapping: bad display",
       "device": [],
       "mapping": [
@@ -1183,7 +1202,7 @@
           ]
         }
       ],
-      "error": "banks[0].display: must be \"notes\" or \"cc\""
+      "error": "banks[0].display: must be \"notes\", \"route\" or \"cc\""
     },
     {
       "name": "mapping: bank without name",

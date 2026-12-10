@@ -459,8 +459,8 @@ def parse_mapping(o, device, param_ids=PARAMETER_IDS):
                         slot = text(s, index(join(bp, "slots"), k))
                         check_id(slot, index(join(bp, "slots"), k), False)
                         bank["slots"].append(slot)
-                if "display" in b and as_string(b["display"]) not in ("notes", "cc"):
-                    fail(join(bp, "display"), 'must be "notes" or "cc"')
+                if "display" in b and as_string(b["display"]) not in ("notes", "route", "cc"):
+                    fail(join(bp, "display"), 'must be "notes", "route" or "cc"')
                 if "group" in b:
                     group = text(b["group"], join(bp, "group"))
                     check_id(group, join(bp, "group"), False)

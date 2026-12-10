@@ -4,27 +4,27 @@
   "id": "akai-apc40mk2-ramuli",
   "name": "APC40 MKII",
   "device": "akai-apc40mk2",
-  "description": "Ramuli on the APC40 MKII. Track knobs edit 8 steps: Left / Right pick steps 1-8 / 9-16, Up / Down the set (Notes 1, Notes 2, CC 1, CC 2), Scene buttons the parameter; Shift + knob changes it on all steps. Pads: row 1 Swap, row 2 Copy, bottom row the 8 views. Track strips: Activator skip, Select play, A/B lane, Rec arm record, Clip stop clear, Solo trig / hold. Device left / right / on-off: Routes / Entropy / Matrix views (Entropy: row 1 pads the first 8 targets, row 3 pad 1 Inversion). Bank left / right: previous / next Ramuli. Bank (next to Shift): Track focus, where the track knobs edit one step's parameters (row 4 pads pick the step; Up / Down: Route...Chord; Entropy, Inversion; CC 1-8).",
+  "description": "Ramuli on the APC40 MKII. Track knobs edit 8 steps: Left / Right pick steps 1-8 / 9-16, Up / Down the set (Notes 1: Note, Velocity, Length, Ratchet, Arp; Notes 2: Chord, Inversion, Entropy, Route, Mode; CC 1, CC 2), Scene buttons the parameter; Shift + knob changes it on all steps. Pads: row 1 Swap, row 2 Copy, bottom row the 8 views. Track strips: Activator skip, Select play, A/B lane, Rec arm record, Clip stop clear, Solo trig / hold. Device left / right / on-off: Routes / Entropy / Matrix views (Entropy: row 1 pads the first 8 targets, row 3 pad 1 Inversion). Bank left / right: previous / next Ramuli. Bank (next to Shift): Track focus, where the track knobs edit one step's parameters (row 4 pads pick the step; Up / Down: Note...Entropy as in the Notes view; Route, Mode, Sub mode; CC 1-8).",
   "banks": [
     {
       "name": "Notes 1",
       "slots": [
-        "route",
-        "mode",
-        "submode",
         "note",
-        "velocity"
+        "velocity",
+        "length",
+        "ratchet",
+        "arp"
       ],
       "display": "notes"
     },
     {
       "name": "Notes 2",
       "slots": [
-        "length",
-        "ratchet",
         "chord",
+        "inversion",
         "entropy",
-        "inversion"
+        "route",
+        "mode"
       ],
       "display": "notes"
     },
@@ -56,7 +56,7 @@
     {
       "name": "Track +",
       "group": "track",
-      "display": "notes"
+      "display": "route"
     },
     {
       "name": "Track CC",
@@ -927,28 +927,28 @@
       "bank": "Track 1-8",
       "controls": {
         "track_knob_1": {
-          "param": "s{active}_route"
-        },
-        "track_knob_2": {
-          "param": "s{active}_mode"
-        },
-        "track_knob_3": {
-          "param": "s{active}_submode"
-        },
-        "track_knob_4": {
           "param": "s{active}_note"
         },
-        "track_knob_5": {
+        "track_knob_2": {
           "param": "s{active}_velocity"
         },
-        "track_knob_6": {
+        "track_knob_3": {
           "param": "s{active}_length"
         },
-        "track_knob_7": {
+        "track_knob_4": {
           "param": "s{active}_ratchet"
         },
-        "track_knob_8": {
+        "track_knob_5": {
+          "param": "s{active}_arp"
+        },
+        "track_knob_6": {
           "param": "s{active}_chord"
+        },
+        "track_knob_7": {
+          "param": "s{active}_inversion"
+        },
+        "track_knob_8": {
+          "param": "s{active}_entropy"
         },
         "clip_r4_c1": {
           "action": "step_activate",
@@ -1023,35 +1023,35 @@
       ],
       "controls": {
         "track_knob_1": {
-          "param": "s{active}_route",
-          "allSteps": true
-        },
-        "track_knob_2": {
-          "param": "s{active}_mode",
-          "allSteps": true
-        },
-        "track_knob_3": {
-          "param": "s{active}_submode",
-          "allSteps": true
-        },
-        "track_knob_4": {
           "param": "s{active}_note",
           "allSteps": true
         },
-        "track_knob_5": {
+        "track_knob_2": {
           "param": "s{active}_velocity",
           "allSteps": true
         },
-        "track_knob_6": {
+        "track_knob_3": {
           "param": "s{active}_length",
           "allSteps": true
         },
-        "track_knob_7": {
+        "track_knob_4": {
           "param": "s{active}_ratchet",
           "allSteps": true
         },
-        "track_knob_8": {
+        "track_knob_5": {
+          "param": "s{active}_arp",
+          "allSteps": true
+        },
+        "track_knob_6": {
           "param": "s{active}_chord",
+          "allSteps": true
+        },
+        "track_knob_7": {
+          "param": "s{active}_inversion",
+          "allSteps": true
+        },
+        "track_knob_8": {
+          "param": "s{active}_entropy",
           "allSteps": true
         }
       }
@@ -1060,10 +1060,13 @@
       "bank": "Track +",
       "controls": {
         "track_knob_1": {
-          "param": "s{active}_entropy"
+          "param": "s{active}_route"
         },
         "track_knob_2": {
-          "param": "s{active}_inversion"
+          "param": "s{active}_mode"
+        },
+        "track_knob_3": {
+          "param": "s{active}_submode"
         },
         "clip_r4_c1": {
           "action": "step_activate",
@@ -1138,11 +1141,15 @@
       ],
       "controls": {
         "track_knob_1": {
-          "param": "s{active}_entropy",
+          "param": "s{active}_route",
           "allSteps": true
         },
         "track_knob_2": {
-          "param": "s{active}_inversion",
+          "param": "s{active}_mode",
+          "allSteps": true
+        },
+        "track_knob_3": {
+          "param": "s{active}_submode",
           "allSteps": true
         }
       }
