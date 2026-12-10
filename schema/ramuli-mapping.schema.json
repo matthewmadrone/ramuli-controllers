@@ -363,7 +363,8 @@
             "matrix_cell",
             "matrix_scroll",
             "group_toggle",
-            "step_activate"
+            "step_activate",
+            "keyboard_toggle"
           ]
         },
         "bank": {

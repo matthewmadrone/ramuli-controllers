@@ -2988,6 +2988,43 @@
       "error": null
     },
     {
+      "name": "action: keyboard_toggle",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "keyboard_toggle"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "action: keyboard_toggle takes no step",
+      "device": [],
+      "mapping": [
+        {
+          "set": [
+            "layers",
+            0,
+            "controls",
+            "pad_3"
+          ],
+          "value": {
+            "action": "keyboard_toggle",
+            "step": 2
+          }
+        }
+      ],
+      "error": "layers[0].controls.pad_3.step: not used by \"keyboard_toggle\""
+    },
+    {
       "name": "param: {active}",
       "device": [],
       "mapping": [

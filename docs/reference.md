@@ -16,7 +16,7 @@ Schema version **1**. Every host parameter can be a `param` target. Button `"pre
 | `ratchet` | Step 1 Ratchet | 0 Off, 1 1/16, 2 1/12, 3 1/8, 4 1/6, 5 1/4, 6 1/3, 7 1/2, 8 2/3, 9 6/8 | 0 |
 | `chord` | Step 1 Chord | 0 None, 1 Oct, 2 5, 3 Maj, 4 Min, 5 Sus2, 6 Sus4, 7 Dim, 8 Aug, 9 Maj7, 10 Min7, 11 7, 12 m7♭5, 13 6, 14 add9, 15 m9 | 0 |
 | `route` | Step 1 Route | 0 … 32 | 0 |
-| `mode` | Step 1 Mode | 0 All, 1 Cycle, 2 Rev Cycle, 3 Pick One, 4 Pick Many | 0 |
+| `mode` | Step 1 Mode | 0 All, 1 Cycle, 2 Rev Cycle, 3 Pick One, 4 Pick Many, 5 Cycle Link, 6 Rev Cycle Link | 0 |
 | `submode` | Step 1 Sub Mode | 0 Step, 1 Note, 2 Random | 0 |
 | `entropy` | Step 1 Entropy | 0 … 100 | 0 |
 | `gate` | Step 1 Gate | 0 Trig, 1 Hold | 0 |
@@ -28,6 +28,7 @@ Schema version **1**. Every host parameter can be a `param` target. Button `"pre
 | `cc6` | Step 1 CC 6 | -1 … 127 | -1 |
 | `cc7` | Step 1 CC 7 | -1 … 127 | -1 |
 | `cc8` | Step 1 CC 8 | -1 … 127 | -1 |
+| `inversion` | Step 1 Inversion | -4 … 4 | 0 |
 | `skip` | Step 1 Skip | 0 off, 1 on | 0 |
 | `lane` | Step 1 Lane | 0 A, 1 B, 2 Both | 0 |
 
@@ -67,10 +68,11 @@ Notes use MIDI numbers with C3 = 60 (Ableton). CC rows: -1 = Off. Route: slot nu
 | `entropy_cc` | Entropy CC | 0 off, 1 on | 1 |
 | `matrix` | Matrix | 0 … 16 | 0 |
 | `xfade_curve` | Crossfader Curve | 0 Linear, 1 Soft, 2 Wide, 3 Wider, 4 Full | 0 |
+| `entropy_inversion` | Entropy Inversion | 0 off, 1 on | 0 |
 
 ## Names
 
-- **Actions:** `bank_next`, `bank_prev`, `bank_select`, `step_select`, `step_next`, `step_prev`, `play`, `stop`, `play_toggle`, `step_play`, `step_clear`, `focus_instance`, `slot_select`, `view_toggle`, `view_select`, `swap_lanes`, `snapshot`, `reset`, `step_record`, `focus_next`, `focus_prev`, `step_swap`, `step_copy`, `matrix_cell`, `matrix_scroll`, `group_toggle`, `step_activate`
+- **Actions:** `bank_next`, `bank_prev`, `bank_select`, `step_select`, `step_next`, `step_prev`, `play`, `stop`, `play_toggle`, `step_play`, `step_clear`, `focus_instance`, `slot_select`, `view_toggle`, `view_select`, `swap_lanes`, `snapshot`, `reset`, `step_record`, `focus_next`, `focus_prev`, `step_swap`, `step_copy`, `matrix_cell`, `matrix_scroll`, `group_toggle`, `step_activate`, `keyboard_toggle`
 - **Views:** `routes`, `entropy`, `matrix`
 - **Matrix scroll directions:** `up`, `down`, `left`, `right`
 

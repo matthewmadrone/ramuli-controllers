@@ -38,7 +38,8 @@
     "matrix_cell",
     "matrix_scroll",
     "group_toggle",
-    "step_activate"
+    "step_activate",
+    "keyboard_toggle"
   ],
   "views": [
     "routes",
@@ -70,6 +71,7 @@
     "cc6",
     "cc7",
     "cc8",
+    "inversion",
     "skip",
     "lane"
   ],
@@ -1183,10 +1185,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1199,10 +1203,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1215,10 +1221,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1231,10 +1239,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1247,10 +1257,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1263,10 +1275,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1279,10 +1293,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1295,10 +1311,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 7
     },
@@ -1702,10 +1720,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -1862,10 +1882,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -2022,10 +2044,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -2182,10 +2206,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -2342,10 +2368,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -2502,10 +2530,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -2662,10 +2692,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -2822,10 +2854,12 @@
         "Cycle",
         "Rev Cycle",
         "Pick One",
-        "Pick Many"
+        "Pick Many",
+        "Cycle Link",
+        "Rev Cycle Link"
       ],
       "min": 0.0,
-      "max": 4.0,
+      "max": 6.0,
       "default": 0.0,
       "versionHint": 10
     },
@@ -4317,6 +4351,159 @@
       "max": 4.0,
       "default": 0.0,
       "versionHint": 14
+    },
+    {
+      "id": "s1_inversion",
+      "name": "Step 1 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s2_inversion",
+      "name": "Step 2 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s3_inversion",
+      "name": "Step 3 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s4_inversion",
+      "name": "Step 4 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s5_inversion",
+      "name": "Step 5 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s6_inversion",
+      "name": "Step 6 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s7_inversion",
+      "name": "Step 7 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s8_inversion",
+      "name": "Step 8 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s9_inversion",
+      "name": "Step 9 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s10_inversion",
+      "name": "Step 10 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s11_inversion",
+      "name": "Step 11 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s12_inversion",
+      "name": "Step 12 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s13_inversion",
+      "name": "Step 13 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s14_inversion",
+      "name": "Step 14 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s15_inversion",
+      "name": "Step 15 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "s16_inversion",
+      "name": "Step 16 Inversion",
+      "type": "int",
+      "min": -4.0,
+      "max": 4.0,
+      "default": 0.0,
+      "versionHint": 15
+    },
+    {
+      "id": "entropy_inversion",
+      "name": "Entropy Inversion",
+      "type": "bool",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "versionHint": 15
     }
   ]
 }
